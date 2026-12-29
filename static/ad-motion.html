@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Instagram Video Ad Studio — Gloss Harbor Detail Co.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c2338'/%3E%3Cpath d='M10 34C20 23 34 20 48 23.5C52 24.5 55 27 57 29.5' stroke='%23b8ddeb' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M12 44C21 40 30 40 39 44C46 47 52 46 56 42' stroke='%233a8fb7' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    .motion-shell {
+      padding: 34px 0 64px;
+      background: radial-gradient(circle at 30% 18%, rgba(58, 143, 183, 0.16), transparent 55%);
+    }
+    .motion-layout {
+      display: grid;
+      grid-template-columns: 380px minmax(0, 1fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 84px;
+    }
+    .iphone-bezel {
+      position: relative;
+      width: 356px;
+      aspect-ratio: 9 / 16;
+      border-radius: 44px;
+      padding: 10px;
+      background: linear-gradient(145deg, #273c52, #0b1826 55%, #1d354c);
+      box-shadow: 0 36px 90px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(184, 221, 235, 0.25);
+    }
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 35px;
+      overflow: hidden;
+      background: #040c14;
+    }
+    .dynamic-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92px;
+      height: 24px;
+      border-radius: 999px;
+      background: #000;
+      z-index: 15;
+      pointer-events: none;
+    }
+    #adCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .ig-chrome {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 42px 14px 14px;
+      transition: opacity 0.2s ease;
+    }
+    .ig-chrome.clean-mode { opacity: 0; }
+    .ig-progress-track {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .ig-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      border-radius: 999px;
+    }
+    .ig-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ig-acct {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ig-acct img {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1.5px solid #b8ddeb;
+      object-fit: cover;
+    }
+    .ig-acct strong { display: block; font-size: 12.5px; color: #fff; line-height: 1.15; text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
+    .ig-acct span { display: block; font-size: 10.5px; color: rgba(255,255,255,0.85); text-shadow: 0 1px 4px rgba(0,0,0,0.7); }
+    .ig-side-actions {
+      position: absolute;
+      right: 12px;
+      bottom: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-shadow: 0 1px 5px rgba(0,0,0,0.8);
+    }
+    .ig-side-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .ig-bottom-sponsored { pointer-events: auto; }
+    .ig-caption {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.35;
+      margin: 0 42px 9px 2px;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.85);
+    }
+    .ig-cta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #3a8fb7, #2b7599);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+      transition: filter 0.15s ease;
+    }
+    .ig-cta-bar:hover { filter: brightness(1.1); }
+    .campaign-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .campaign-card:hover { border-color: var(--harbor); background: rgba(18, 46, 74, 0.72); }
+    .campaign-card.active {
+      border-color: var(--ice);
+      background: linear-gradient(155deg, rgba(58,143,183,0.22), rgba(11,31,51,0.92));
+      box-shadow: 0 0 0 2px var(--harbor-glow);
+    }
+    .upload-video-card {
+      background: linear-gradient(145deg, rgba(52,211,153,0.12), rgba(11,31,51,0.92));
+      border: 1.5px dashed rgba(52,211,153,0.55);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .scene-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+    .scene-pill {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(6, 17, 28, 0.6);
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+    .scene-pill strong { display: block; color: var(--white); font-size: 12px; margin-bottom: 2px; }
+    .scene-pill.active { border-color: var(--ice); background: var(--harbor-soft); color: var(--ice); }
+    .transport-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    @media (max-width: 960px) {
+      .motion-layout { grid-template-columns: 1fr; }
+      .phone-wrap { position: static; }
+      .scene-pills { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <div class="brand-emblem">
+          <img src="/static/ig/gh-real-logo.png" alt="Gloss Harbor Detail Co." />
+        </div>
+        <div>
+          <div class="brand-title">Gloss Harbor Detail Co.</div>
+          <div class="brand-sub">Real @glossharborco Video Ad Studio</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="/ads" class="nav-link-clean">&larr; All Real IG Video Ads</a>
+        <a href="/" class="btn btn-primary header-cta">Main Website &nearr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="motion-shell">
+    <div class="container">
+      <div class="motion-layout">
+        <!-- LEFT: Live 60fps iPhone Instagram Sponsored Reel Player -->
+        <div class="phone-wrap">
+          <div class="iphone-bezel">
+            <div class="iphone-screen">
+              <div class="dynamic-island"></div>
+              <canvas id="adCanvas" width="720" height="1280"></canvas>
+              <video id="customVideoEl" muted loop playsinline class="hidden"></video>
+
+              <div class="ig-chrome" id="igChrome">
+                <div>
+                  <div class="ig-progress-track"><div class="ig-progress-fill" id="igProgressFill"></div></div>
+                  <div class="ig-top-row">
+                    <div class="ig-acct">
+                      <img src="/static/ig/gh-real-logo.png" alt="@glossharborco" />
+                      <div>
+                        <strong>glossharborco</strong>
+                        <span>Sponsored &bull; Milford, MI</span>
+                      </div>
+                    </div>
+                    <span style="font-size:11px; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(0,0,0,0.45); border:1px solid rgba(255,255,255,0.28); color:#fff;">Follow</span>
+                  </div>
+                </div>
+
+                <div class="ig-side-actions">
+                  <div class="ig-side-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    <span>1.4K</span>
+                  </div>
+                  <div class="ig-side-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <span>64</span>
+                  </div>
+                  <div class="ig-side-item">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    <span>Share</span>
+                  </div>
+                </div>
+
+                <div class="ig-bottom-sponsored">
+                  <p class="ig-caption" id="igCaptionText">
+                    <strong>glossharborco</strong> Mobile Car Detailing right in your Milford driveway. Use code <strong>IG15</strong> for $15 off!
+                  </p>
+                  <a href="/?src=ig_ad&promo=IG15#bookingTop" class="ig-cta-bar" id="igCtaLink">
+                    <span id="igCtaLabel">Book Car Detailing ($15 Off)</span>
+                    <span>&rarr;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="transport-bar">
+            <button type="button" id="playPauseBtn" class="btn btn-primary btn-sm">Pause</button>
+            <button type="button" id="restartBtn" class="btn btn-secondary btn-sm">Replay</button>
+            <button type="button" id="toggleChromeBtn" class="btn btn-secondary btn-sm">Hide IG Overlay</button>
+          </div>
+        </div>
+
+        <!-- RIGHT: 100% Real @glossharborco Footage Controls + Raw Video Upload -->
+        <div>
+          <div style="font-size:11px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--harbor-bright); margin-bottom:8px;">100% Real @glossharborco Footage &bull; Zero Stock Cars</div>
+          <h1 style="margin:0 0 10px; font-size:clamp(28px, 3.6vw, 40px); font-weight:800; letter-spacing:-0.025em; line-height:1.1;">Watch Your Real Instagram Ads In Motion.</h1>
+          <p style="margin:0 0 20px; color:var(--text-soft); font-size:15px; max-width:600px;">
+            Built exclusively from your real <strong>@glossharborco</strong> vehicles (Ford Raptor, Subaru Crosstrek, GMC Sierra AT4 &amp; Ford Escape) &mdash; or drop any raw <code>.mp4</code> / <code>.mov</code> clip from your phone to stamp on your <strong>MOBILE CAR DETAILING</strong> overlay and export!
+          </p>
+
+          <!-- Upload Your Own Raw Instagram Video Clip -->
+          <div class="upload-video-card">
+            <div>
+              <strong style="font-size:14.5px; color:var(--white); display:block;">Load Your Own Raw Instagram Video (.mp4 / .mov)</strong>
+              <span id="customVideoName" style="font-size:12.5px; color:var(--muted);">Plays your actual iPhone/IG Reel inside the player with the Gloss Harbor MOBILE CAR DETAILING ad bar.</span>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center;">
+              <input type="file" id="customVideoInput" accept="video/*" class="hidden" />
+              <button type="button" id="pickCustomVideoBtn" class="btn btn-primary btn-sm">Choose Video File</button>
+            </div>
+          </div>
+
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--ice); margin-bottom:10px;">Real @glossharborco Motion Campaigns</div>
+          <div id="campaignList">
+            <button type="button" class="campaign-card active" data-camp="real_flagship">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong style="font-size:15.5px;">1. Real Crosstrek Before/After + Raptor Foam (14s)</strong>
+                <span class="badge badge-green">Best Converter</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--muted);">Real Subaru Crosstrek Before &rarr; After wipe &rarr; Real 2020 Ford Raptor snow-foam &rarr; Real Escape interior &rarr; Code IG15.</div>
+            </button>
+
+            <button type="button" class="campaign-card" data-camp="real_trucks">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong style="font-size:15.5px;">2. Real Milford Trucks &amp; Interiors Showcase (12s)</strong>
+                <span class="badge badge-blue">Real @glossharborco</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--muted);">Real 2020 Ford Raptor &rarr; Real 2024 GMC Sierra 1500 AT4 &rarr; Real 2020 Ford Escape cockpit &rarr; Book from $129.</div>
+            </button>
+
+            <button type="button" class="campaign-card" data-camp="real_bundle">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong style="font-size:15.5px;">3. Real 2-Vehicle Driveway Bundle — Save $25 (12s)</strong>
+                <span class="badge badge-blue">High Ticket</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--muted);">Real Raptor + Real Subaru Crosstrek + Real Sierra AT4 &rarr; Automatic $25 2-Vehicle Bundle + stack Code IG15.</div>
+            </button>
+
+            <button type="button" class="campaign-card hidden" id="customVideoCard" data-camp="custom_video">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong style="font-size:15.5px;">4. Your Uploaded Instagram Video Clip</strong>
+                <span class="badge badge-green">Live Raw Video</span>
+              </div>
+              <div style="font-size:12.5px; color:var(--muted);">Plays your real uploaded video full-frame with the Gloss Harbor MOBILE CAR DETAILING callout &amp; Code IG15 end bar.</div>
+            </button>
+          </div>
+
+          <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--ice); margin-top:18px;">Live Storyboard Timeline (Tap Any Scene)</div>
+          <div class="scene-pills" id="scenePills"></div>
+
+          <div class="card" style="padding:20px 22px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px;">
+              <div>
+                <h3 style="margin:0 0 4px; font-size:16px; color:var(--white);">Export Clean Vertical Video For Instagram &amp; Meta Ads</h3>
+                <p id="exportStatus" style="margin:0; font-size:13px; color:var(--muted);">Records one clean, full-resolution loop (without the iPhone UI) straight to your computer to upload to Ads Manager.</p>
+              </div>
+              <button type="button" id="exportVideoBtn" class="btn btn-primary btn-sm" style="flex-shrink:0;">Record &amp; Download Video (.webm)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("adCanvas");
+      const ctx = canvas.getContext("2d");
+      const videoEl = document.getElementById("customVideoEl");
+      const W = 720, H = 1280;
+
+      // 100% REAL @glossharborco Instagram assets ONLY (full uncropped frames — zero zoom!)
+      const IMG_SOURCES = {
+        logo: "/static/ig/gh-real-logo.png",
+        crosstrekBefore: "/static/ig/real-crosstrek-before.jpg",
+        crosstrekAfter: "/static/ig/real-crosstrek-after.jpg",
+        raptor: "/static/ig/full-raptor.jpg",
+        crosstrek: "/static/ig/full-crosstrek.jpg",
+        sierra: "/static/ig/full-sierra.jpg",
+        escape: "/static/ig/full-escape.jpg",
+      };
+
+      const imgs = {};
+      Object.entries(IMG_SOURCES).forEach(([k, src]) => {
+        const im = new Image();
+        im.crossOrigin = "anonymous";
+        im.onload = () => { imgs[k] = im; };
+        im.src = src;
+      });
+
+      const CAMPAIGNS = {
+        real_flagship: {
+          duration: 14.0,
+          caption: "<strong>glossharborco</strong> Real Milford Mobile Car Detailing right in your driveway! Use code <strong>IG15</strong> for $15 off your weekend slot.",
+          ctaLabel: "Book Car Detailing ($15 Off)",
+          ctaHref: "/?src=ig_ad&promo=IG15#bookingTop",
+          scenes: [
+            { name: "01 · Real Crosstrek", sub: "Before -> After Wipe", start: 0, end: 4.2 },
+            { name: "02 · Real Raptor", sub: "Driveway Snow-Foam", start: 4.2, end: 7.6 },
+            { name: "03 · Real Escape", sub: "Spotless Interior", start: 7.6, end: 11.0 },
+            { name: "04 · Book Now", sub: "From $129 · IG15", start: 11.0, end: 14.0 },
+          ],
+        },
+        real_trucks: {
+          duration: 12.0,
+          caption: "<strong>glossharborco</strong> Truck &amp; SUV Mobile Car Detailing in Milford, MI. Zero car-wash brushes — book Saturday or Sunday from $129!",
+          ctaLabel: "Book Truck Car Detailing",
+          ctaHref: "/?src=ig_ad&promo=IG15#bookingTop",
+          scenes: [
+            { name: "01 · Ford Raptor", sub: "Snow-Foam Hand Wash", start: 0, end: 3.0 },
+            { name: "02 · Sierra AT4", sub: "Deep Truck Interior", start: 3.0, end: 6.0 },
+            { name: "03 · Ford Escape", sub: "Factory-Matte Cabin", start: 6.0, end: 9.0 },
+            { name: "04 · Book Now", sub: "Code IG15 · $15 Off", start: 9.0, end: 12.0 },
+          ],
+        },
+        real_bundle: {
+          duration: 12.0,
+          caption: "<strong>glossharborco</strong> Detail both family rides in one Milford driveway visit and automatically save $25 — stack code <strong>IG15</strong>!",
+          ctaLabel: "Book 2 Cars (Save $25)",
+          ctaHref: "/?src=ig_ad&promo=IG15#bookingTop",
+          scenes: [
+            { name: "01 · His Truck", sub: "Real 2020 Raptor", start: 0, end: 3.0 },
+            { name: "02 · Her SUV", sub: "Real Crosstrek", start: 3.0, end: 6.0 },
+            { name: "03 · Inside & Out", sub: "Real Sierra AT4", start: 6.0, end: 9.0 },
+            { name: "04 · Save $25", sub: "2-Vehicle Bundle", start: 9.0, end: 12.0 },
+          ],
+        },
+        custom_video: {
+          duration: 12.0,
+          caption: "<strong>glossharborco</strong> Real Mobile Car Detailing right in your driveway! Book your weekend slot &mdash; Code <strong>IG15</strong> saves $15.",
+          ctaLabel: "Book Car Detailing ($15 Off)",
+          ctaHref: "/?src=ig_ad&promo=IG15#bookingTop",
+          scenes: [
+            { name: "01 · Hook", sub: "Your IG Video", start: 0, end: 3.0 },
+            { name: "02 · Action", sub: "Real Detail Footage", start: 3.0, end: 6.0 },
+            { name: "03 · Proof", sub: "Milford Driveway", start: 6.0, end: 9.0 },
+            { name: "04 · End Card", sub: "Code IG15 · Book", start: 9.0, end: 12.0 },
+          ],
+        },
+      };
+
+      let activeCamp = "real_flagship";
+      let playing = true;
+      let elapsed = 0;
+      let lastTs = null;
+      let customVideoReady = false;
+
+      function easeOutCubic(x) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3); }
+      function easeInOut(x) {
+        const t = Math.max(0, Math.min(1, x));
+        return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      }
+
+      function drawCover(media, x, y, w, h, zoom = 1) {
+        if (!media) return;
+        const mw = media.videoWidth || media.naturalWidth;
+        const mh = media.videoHeight || media.naturalHeight;
+        if (!mw || !mh) return;
+        const ir = mw / mh;
+        const cr = w / h;
+        let dw, dh;
+        if (ir > cr) { dh = h * zoom; dw = dh * ir; }
+        else { dw = w * zoom; dh = dw / ir; }
+        const dx = x + (w - dw) / 2;
+        const dy = y + (h - dh) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.drawImage(media, dx, dy, dw, dh);
+        ctx.restore();
+      }
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+      }
+
+      function drawPill(x, y, w, h, text, bg, fg, border = null, fontSize = 20) {
+        ctx.save();
+        roundRect(x, y, w, h, h / 2);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        if (border) { ctx.strokeStyle = border; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.fillStyle = fg;
+        ctx.font = `800 ${fontSize}px "Plus Jakarta Sans", Inter, sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, x + w / 2, y + h / 2 + 1);
+        ctx.restore();
+      }
+
+      const STAGE = { x: 36, y: 186, w: W - 72, h: 526, r: 28 };
+
+      function drawAmbientBackdrop(media) {
+        ctx.fillStyle = "#06111c";
+        ctx.fillRect(0, 0, W, H);
+        if (media && (media.videoWidth || media.naturalWidth)) {
+          ctx.save();
+          ctx.filter = "blur(26px) brightness(0.32)";
+          drawCover(media, -30, -30, W + 60, H + 60, 1.08);
+          ctx.restore();
+        }
+        const grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, "rgba(6,17,28,0.72)");
+        grad.addColorStop(0.5, "rgba(6,17,28,0.45)");
+        grad.addColorStop(0.72, "rgba(6,17,28,0.92)");
+        grad.addColorStop(1, "rgba(4,12,20,0.98)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      function drawContain(media, x, y, w, h) {
+        if (!media) return;
+        const mw = media.videoWidth || media.naturalWidth;
+        const mh = media.videoHeight || media.naturalHeight;
+        if (!mw || !mh) return;
+        const ir = mw / mh;
+        const cr = w / h;
+        let dw, dh;
+        if (ir > cr) { dw = w; dh = dw / ir; }
+        else { dh = h; dw = dh * ir; }
+        const dx = x + (w - dw) / 2;
+        const dy = y + (h - dh) / 2;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, w, h);
+        ctx.clip();
+        ctx.drawImage(media, dx, dy, dw, dh);
+        ctx.restore();
+      }
+
+      function drawStagePhoto(img, zoom = 1.0, badgeText = "MOBILE CAR DETAILING") {
+        drawAmbientBackdrop(img);
+        ctx.save();
+        roundRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h, STAGE.r);
+        ctx.fillStyle = "#040c14";
+        ctx.fill();
+        ctx.clip();
+        drawContain(img, STAGE.x, STAGE.y, STAGE.w, STAGE.h);
+        ctx.restore();
+
+        ctx.save();
+        roundRect(STAGE.x, STAGE.y, STAGE.w, STAGE.h, STAGE.r);
+        ctx.strokeStyle = "rgba(184, 221, 235, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+
+        drawPill(STAGE.x, STAGE.y - 52, 276, 40, badgeText, "rgba(58,143,183,0.95)", "#ffffff", "#b8ddeb", 16);
+        drawPill(STAGE.x + STAGE.w - 196, STAGE.y - 52, 196, 40, "@GLOSSHARBORCO", "rgba(6,17,28,0.92)", "#b8ddeb", "rgba(184,221,235,0.45)", 14);
+      }
+
+      function drawKineticTitle(line1, line2, sub, localT) {
+        const p = easeOutCubic(Math.min(1, localT / 0.42));
+        const slide = (1 - p) * 20;
+        ctx.save();
+        ctx.globalAlpha = p;
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = '800 56px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillStyle = "#f8fbfd";
+        ctx.fillText(line1, 40, 744 + slide);
+        ctx.fillStyle = "#b8ddeb";
+        ctx.fillText(line2, 40, 808 + slide);
+        if (sub) {
+          ctx.font = '600 23px "Inter", sans-serif';
+          ctx.fillStyle = "#cfe1ec";
+          ctx.fillText(sub, 40, 886 + slide);
+        }
+        ctx.restore();
+      }
+
+      function drawBeforeAfterWipe(befImg, aftImg, localT, dur) {
+        drawAmbientBackdrop(aftImg);
+        let sweepP = 0;
+        if (localT >= dur * 0.62) sweepP = 1.0;
+        else if (localT > dur * 0.20) sweepP = easeInOut((localT - dur * 0.20) / (dur * 0.42));
+        // Panoramic full bumper-to-bumper box inside STAGE so ZERO bumper is cropped!
+        const baH = 210;
+        const baY = STAGE.y + Math.round((STAGE.h - baH) / 2);
+        const splitX = Math.round(STAGE.x + STAGE.w * sweepP);
+
+        ctx.save();
+        roundRect(STAGE.x, baY, STAGE.w, baH, 22);
+        ctx.fillStyle = "#040c14";
+        ctx.fill();
+        ctx.clip();
+        drawContain(befImg, STAGE.x, baY, STAGE.w, baH);
+        if (sweepP > 0.005) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(STAGE.x, baY, splitX - STAGE.x, baH);
+          ctx.clip();
+          drawContain(aftImg, STAGE.x, baY, STAGE.w, baH);
+          ctx.restore();
+        }
+        if (sweepP > 0.01 && sweepP < 0.99) {
+          const glow = ctx.createLinearGradient(splitX - 20, 0, splitX + 20, 0);
+          glow.addColorStop(0, "rgba(79,167,209,0)");
+          glow.addColorStop(0.5, "rgba(184,221,235,0.82)");
+          glow.addColorStop(1, "rgba(79,167,209,0)");
+          ctx.fillStyle = glow;
+          ctx.fillRect(splitX - 20, baY, 40, baH);
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(splitX - 2, baY, 4, baH);
+        }
+        ctx.restore();
+
+        ctx.save();
+        roundRect(STAGE.x, baY, STAGE.w, baH, 22);
+        ctx.strokeStyle = "rgba(184, 221, 235, 0.52)";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.restore();
+
+        drawPill(STAGE.x, baY - 54, 266, 40, "MOBILE CAR DETAILING", "rgba(58,143,183,0.95)", "#ffffff", "#b8ddeb", 16);
+        if (sweepP < 0.55) {
+          drawPill(STAGE.x + STAGE.w - 134, baY - 54, 134, 40, "BEFORE", "rgba(6,17,28,0.92)", "#ffffff", "rgba(255,255,255,0.35)", 16);
+        } else {
+          drawPill(STAGE.x + STAGE.w - 134, baY - 54, 134, 40, "AFTER", "#0b3030", "#86f7ce", "#34d399", 16);
+        }
+      }
+
+      function drawEndCard(localT, giantPrice, offerLine, codePillText) {
+        drawAmbientBackdrop(imgs.raptor || imgs.crosstrek);
+        const p = easeOutCubic(Math.min(1, localT / 0.45));
+        ctx.save();
+        ctx.globalAlpha = p;
+
+        if (imgs.logo && imgs.logo.naturalWidth) {
+          const lx = W / 2, ly = 290, lr = 76;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(lx, ly, lr, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(imgs.logo, lx - lr, ly - lr, lr * 2, lr * 2);
+          ctx.restore();
+          ctx.beginPath();
+          ctx.arc(lx, ly, lr + 3, 0, Math.PI * 2);
+          ctx.strokeStyle = "#b8ddeb";
+          ctx.lineWidth = 4;
+          ctx.stroke();
+        }
+
+        drawPill(W / 2 - 165, 396, 330, 44, "MOBILE CAR DETAILING", "rgba(58,143,183,0.95)", "#ffffff", "#b8ddeb", 19);
+
+        ctx.textAlign = "center";
+        ctx.font = '800 40px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("GLOSS HARBOR DETAIL CO.", W / 2, 492);
+
+        ctx.font = '800 84px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillStyle = "#b8ddeb";
+        ctx.fillText(giantPrice, W / 2, 610);
+
+        ctx.font = '600 26px "Inter", sans-serif';
+        ctx.fillStyle = "#e2f0f8";
+        ctx.fillText(offerLine, W / 2, 672);
+
+        const pulse = 1 + 0.025 * Math.sin(localT * 6);
+        ctx.save();
+        ctx.translate(W / 2, 766);
+        ctx.scale(pulse, pulse);
+        drawPill(-285, -36, 570, 72, codePillText, "#0b3030", "#86f7ce", "#34d399", 24);
+        ctx.restore();
+
+        ctx.font = '700 24px "Inter", sans-serif';
+        ctx.fillStyle = "#b8ddeb";
+        ctx.fillText("Milford, MI  ·  @glossharborco", W / 2, 868);
+        ctx.font = '800 26px "Plus Jakarta Sans", Inter, sans-serif';
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText("Tap Book Below ↓", W / 2, 922);
+        ctx.restore();
+      }
+
+      function renderFrame(t) {
+        ctx.fillStyle = "#040c14";
+        ctx.fillRect(0, 0, W, H);
+
+        if (activeCamp === "custom_video" && customVideoReady) {
+          if (t < 9.2) {
+            drawCover(videoEl, 0, 0, W, H, 1.0);
+            const gTop = ctx.createLinearGradient(0, 0, 0, 260);
+            gTop.addColorStop(0, "rgba(4,12,20,0.78)");
+            gTop.addColorStop(1, "rgba(4,12,20,0)");
+            ctx.fillStyle = gTop;
+            ctx.fillRect(0, 0, W, 260);
+
+            const gBot = ctx.createLinearGradient(0, H - 460, 0, H);
+            gBot.addColorStop(0, "rgba(4,12,20,0)");
+            gBot.addColorStop(0.55, "rgba(4,12,20,0.82)");
+            gBot.addColorStop(1, "rgba(4,12,20,0.96)");
+            ctx.fillStyle = gBot;
+            ctx.fillRect(0, H - 460, W, 460);
+
+            drawPill(36, 178, 286, 44, "MOBILE CAR DETAILING", "rgba(58,143,183,0.95)", "#ffffff", "#b8ddeb", 18);
+            drawKineticTitle("CAR DETAILING", "IN YOUR DRIVEWAY.", "Milford, MI · From $129 · Code IG15", t);
+          } else {
+            drawEndCard(t - 9.2, "FROM $129", "Exterior · Interior · Full Car Detailing", "USE CODE IG15 · $15 OFF TODAY");
+          }
+          return;
+        }
+
+        if (activeCamp === "real_flagship") {
+          if (t < 4.2) {
+            drawBeforeAfterWipe(imgs.crosstrekBefore, imgs.crosstrekAfter, t, 4.2);
+            drawKineticTitle("REAL MILFORD", "CAR DETAILING.", "Subaru Crosstrek before & after @glossharborco.", t);
+          } else if (t < 7.6) {
+            const lt = t - 4.2;
+            drawStagePhoto(imgs.raptor, 1.0 + 0.03 * (lt / 3.4), "MOBILE CAR DETAILING");
+            drawKineticTitle("SNOW-FOAM WASH", "IN YOUR DRIVEWAY.", "Real 2020 Ford Raptor · Zero brush swirls.", lt);
+          } else if (t < 11.0) {
+            const lt = t - 7.6;
+            drawStagePhoto(imgs.escape, 1.0 + 0.03 * (lt / 3.4), "INTERIOR CAR DETAILING");
+            drawKineticTitle("SPOTLESS CABIN.", "FACTORY FRESH.", "Real 2020 Ford Escape deep interior reset.", lt);
+          } else {
+            drawEndCard(t - 11.0, "FROM $129", "Exterior · Interior · Full Car Detailing", "USE CODE IG15 · $15 OFF TODAY");
+          }
+        } else if (activeCamp === "real_trucks") {
+          if (t < 3.0) {
+            drawStagePhoto(imgs.raptor, 1.0 + 0.03 * (t / 3.0), "MOBILE CAR DETAILING");
+            drawKineticTitle("2020 FORD RAPTOR", "HAND DETAILED.", "Thick snow-foam right at your Milford home.", t);
+          } else if (t < 6.0) {
+            const lt = t - 3.0;
+            drawStagePhoto(imgs.sierra, 1.0 + 0.03 * (lt / 3.0), "TRUCK CAR DETAILING");
+            drawKineticTitle("2024 SIERRA AT4", "CABIN RESET.", "Winter salt & mud erased in your driveway.", lt);
+          } else if (t < 9.0) {
+            const lt = t - 6.0;
+            drawStagePhoto(imgs.escape, 1.0 + 0.03 * (lt / 3.0), "INTERIOR CAR DETAILING");
+            drawKineticTitle("LIKE-NEW", "INTERIORS.", "Steam clean, floor mats & non-greasy finish.", lt);
+          } else {
+            drawEndCard(t - 9.0, "FROM $129", "Milford Trucks, SUVs & Daily Drivers", "USE CODE IG15 · $15 OFF TODAY");
+          }
+        } else {
+          if (t < 3.0) {
+            drawStagePhoto(imgs.raptor, 1.0 + 0.03 * (t / 3.0), "MOBILE CAR DETAILING");
+            drawKineticTitle("TWO VEHICLES.", "ONE DRIVEWAY.", "Book his truck & her SUV in one visit.", t);
+          } else if (t < 6.0) {
+            const lt = t - 3.0;
+            drawStagePhoto(imgs.crosstrek, 1.0 + 0.03 * (lt / 3.0), "MOBILE CAR DETAILING");
+            drawKineticTitle("REAL MILFORD", "RESULTS.", "2024 Subaru Crosstrek · @glossharborco.", lt);
+          } else if (t < 9.0) {
+            const lt = t - 6.0;
+            drawStagePhoto(imgs.sierra, 1.0 + 0.03 * (lt / 3.0), "TRUCK CAR DETAILING");
+            drawKineticTitle("INSIDE & OUT.", "DONE AT HOME.", "Book both rides online in 30 seconds.", lt);
+          } else {
+            drawEndCard(t - 9.0, "SAVE $25", "Automatic 2-Vehicle Driveway Bundle", "STACK CODE IG15 FOR EXTRA $15 OFF");
+          }
+        }
+      }
+
+      function renderScenePills() {
+        const camp = CAMPAIGNS[activeCamp];
+        const wrap = document.getElementById("scenePills");
+        wrap.innerHTML = camp.scenes.map((s, idx) => `
+          <button type="button" class="scene-pill" data-scene-idx="${idx}">
+            <strong>${s.name}</strong>
+            <span>${s.sub}</span>
+          </button>`).join("");
+        document.getElementById("igCaptionText").innerHTML = camp.caption;
+        document.getElementById("igCtaLabel").textContent = camp.ctaLabel;
+        document.getElementById("igCtaLink").href = camp.ctaHref;
+      }
+
+      function syncTimelineUI() {
+        const camp = CAMPAIGNS[activeCamp];
+        const pct = Math.min(100, (elapsed / camp.duration) * 100);
+        document.getElementById("igProgressFill").style.width = `${pct.toFixed(1)}%`;
+        const pills = document.querySelectorAll("#scenePills .scene-pill");
+        camp.scenes.forEach((s, idx) => {
+          if (pills[idx]) pills[idx].classList.toggle("active", elapsed >= s.start && elapsed < s.end);
+        });
+      }
+
+      function tick(ts) {
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        lastTs = ts;
+        const dur = CAMPAIGNS[activeCamp].duration;
+        if (playing) {
+          elapsed += dt;
+          if (elapsed >= dur) {
+            elapsed = elapsed % dur;
+            if (activeCamp === "custom_video" && customVideoReady) {
+              try { videoEl.currentTime = 0; } catch (_) {}
+            }
+          }
+        }
+        renderFrame(elapsed);
+        syncTimelineUI();
+        requestAnimationFrame(tick);
+      }
+
+      document.getElementById("pickCustomVideoBtn").addEventListener("click", () => {
+        document.getElementById("customVideoInput").click();
+      });
+
+      document.getElementById("customVideoInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        videoEl.src = url;
+        videoEl.onloadeddata = () => {
+          customVideoReady = true;
+          const vDur = Math.min(20, Math.max(8, (videoEl.duration || 9) + 2.8));
+          CAMPAIGNS.custom_video.duration = vDur;
+          videoEl.play().catch(() => {});
+          document.getElementById("customVideoName").textContent = `Loaded: ${file.name} — live in preview!`;
+          const card = document.getElementById("customVideoCard");
+          card.classList.remove("hidden");
+          activeCamp = "custom_video";
+          elapsed = 0;
+          playing = true;
+          document.getElementById("playPauseBtn").textContent = "Pause";
+          document.querySelectorAll("#campaignList .campaign-card").forEach((c) => c.classList.toggle("active", c === card));
+          renderScenePills();
+        };
+      });
+
+      document.getElementById("campaignList").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-camp]");
+        if (!card) return;
+        activeCamp = card.dataset.camp;
+        elapsed = 0;
+        playing = true;
+        if (activeCamp === "custom_video" && customVideoReady) {
+          videoEl.currentTime = 0;
+          videoEl.play().catch(() => {});
+        }
+        document.getElementById("playPauseBtn").textContent = "Pause";
+        document.querySelectorAll("#campaignList .campaign-card").forEach((c) => c.classList.toggle("active", c === card));
+        renderScenePills();
+      });
+
+      document.getElementById("scenePills").addEventListener("click", (e) => {
+        const pill = e.target.closest("[data-scene-idx]");
+        if (!pill) return;
+        const sc = CAMPAIGNS[activeCamp].scenes[Number(pill.dataset.sceneIdx)];
+        if (sc) { elapsed = sc.start + 0.05; renderFrame(elapsed); syncTimelineUI(); }
+      });
+
+      document.getElementById("playPauseBtn").addEventListener("click", () => {
+        playing = !playing;
+        if (activeCamp === "custom_video" && customVideoReady) {
+          if (playing) videoEl.play().catch(() => {});
+          else videoEl.pause();
+        }
+        document.getElementById("playPauseBtn").textContent = playing ? "Pause" : "Play";
+      });
+      document.getElementById("restartBtn").addEventListener("click", () => {
+        elapsed = 0;
+        playing = true;
+        if (activeCamp === "custom_video" && customVideoReady) {
+          videoEl.currentTime = 0;
+          videoEl.play().catch(() => {});
+        }
+        document.getElementById("playPauseBtn").textContent = "Pause";
+      });
+      document.getElementById("toggleChromeBtn").addEventListener("click", () => {
+        const clean = document.getElementById("igChrome").classList.toggle("clean-mode");
+        document.getElementById("toggleChromeBtn").textContent = clean ? "Show IG Overlay" : "Hide IG Overlay";
+      });
+
+      document.getElementById("exportVideoBtn").addEventListener("click", () => {
+        const btn = document.getElementById("exportVideoBtn");
+        const status = document.getElementById("exportStatus");
+        if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+          status.textContent = "Your browser does not support direct canvas recording — use screen recording or try Chrome/Edge.";
+          return;
+        }
+        const durMs = Math.round(CAMPAIGNS[activeCamp].duration * 1000);
+        elapsed = 0;
+        playing = true;
+        if (activeCamp === "custom_video" && customVideoReady) {
+          videoEl.currentTime = 0;
+          videoEl.play().catch(() => {});
+        }
+        btn.disabled = true;
+        btn.textContent = "Recording Video Ad...";
+        status.textContent = `Recording clean ${(durMs / 1000).toFixed(0)}s vertical video loop (720×1280 @ 30fps)...`;
+
+        const stream = canvas.captureStream(30);
+        const mime = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+        const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 5000000 });
+        const chunks = [];
+        rec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `gloss-harbor-ig-video-ad-${activeCamp}.webm`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
+          btn.disabled = false;
+          btn.textContent = "Record & Download Video (.webm)";
+          status.textContent = "Done! Video saved to your Downloads — ready to upload directly to Instagram/Meta Ads Manager.";
+        };
+        rec.start();
+        setTimeout(() => { if (rec.state !== "inactive") rec.stop(); }, durMs + 150);
+      });
+
+      renderScenePills();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

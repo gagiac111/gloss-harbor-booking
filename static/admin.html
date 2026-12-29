@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Owner Schedule — Gloss Harbor Detail Co.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c2338'/%3E%3Cpath d='M10 34C20 23 34 20 48 23.5C52 24.5 55 27 57 29.5' stroke='%23b8ddeb' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M12 44C21 40 30 40 39 44C46 47 52 46 56 42' stroke='%233a8fb7' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/admin" class="brand">
+        <div class="brand-emblem">
+          <img src="/static/ig/gh-real-logo.png" alt="Gloss Harbor Detail Co. logo" />
+        </div>
+        <div>
+          <div class="brand-title" id="adminBrandTitle">Gloss Harbor &mdash; Owner Panel</div>
+          <div class="brand-sub">Weekend Mobile Detailing Schedule</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="/ads" class="nav-link-subtle">Ad &amp; Print Vault &nearr;</a>
+        <a href="/" class="phone-pill">Live Booking Page &nearr;</a>
+        <button type="button" id="logoutBtn" class="nav-link-subtle hidden" style="background:transparent; cursor:pointer;">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <main class="container" style="padding:44px 20px;" id="loginSection">
+    <div class="card" style="max-width:420px; margin:24px auto;">
+      <h2 class="section-title">Owner Schedule Login</h2>
+      <p class="section-sub">Enter your PIN to view upcoming Saturday &amp; Sunday appointments, vehicles, photos, and revenue.</p>
+      <div id="loginError" class="notice notice-red hidden" style="margin-bottom:12px;"></div>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="pinInput">Owner PIN</label>
+          <input type="password" id="pinInput" inputmode="numeric" placeholder="Enter PIN" autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Unlock Schedule &rarr;</button>
+      </form>
+      <p style="font-size:12px; color:var(--muted); margin:14px 0 0; text-align:center;">
+        Set the initial PIN via the ADMIN_PIN environment variable.
+      </p>
+    </div>
+  </main>
+
+  <!-- DASHBOARD -->
+  <main class="container hidden" style="padding:26px 20px 60px;" id="dashboardSection">
+    <div id="adminBanner" class="notice notice-green hidden" style="margin-bottom:16px;"></div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Upcoming Weekend Details</div>
+        <div class="stat-value" id="statUpcoming">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Deposits Collected</div>
+        <div class="stat-value" id="statDeposits">$0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Completed Revenue</div>
+        <div class="stat-value" id="statRevenue">$0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Top Lead Source</div>
+        <div class="stat-value" id="statTopSource" style="font-size:19px;">&mdash;</div>
+      </div>
+    </div>
+
+    <div class="goal-bar-card no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:12.5px;">
+        <span style="color:var(--muted); font-weight:600;">Upcoming Booked Pipeline vs. $1,000 Weekend Goal</span>
+        <strong id="goalLabel" style="color:var(--ice);">$0 / $1,000</strong>
+      </div>
+      <div class="goal-track"><div class="goal-fill" id="goalFill" style="width:0%;"></div></div>
+    </div>
+
+    <div class="no-print" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:18px;">
+      <div style="display:flex; flex-wrap:wrap; gap:8px;" id="integrationBadges"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" id="openManualBtn" class="btn btn-primary btn-sm">+ Add DM / Phone Booking</button>
+        <a href="/api/admin/export.csv" class="btn btn-secondary btn-sm">Export CSV</a>
+        <button type="button" id="printRunSheetBtn" class="btn btn-secondary btn-sm">Print Run Sheet</button>
+        <a id="downloadAllIcs" href="/api/calendar.ics" class="btn btn-secondary btn-sm">Sync Calendar (.ics)</a>
+        <button type="button" id="refreshBtn" class="btn btn-secondary btn-sm">Refresh</button>
+      </div>
+    </div>
+
+    <div class="tabs" id="adminTabs">
+      <button type="button" class="tab-btn active" data-tab="schedule">Weekend Schedule</button>
+      <button type="button" class="tab-btn" data-tab="slots">Block / Open Slots</button>
+      <button type="button" class="tab-btn" data-tab="customers">Clients &amp; Analytics</button>
+      <button type="button" class="tab-btn" data-tab="notifications">Email &amp; SMS Log</button>
+      <button type="button" class="tab-btn" data-tab="settings">Settings, Promos &amp; Links</button>
+    </div>
+
+    <!-- SCHEDULE -->
+    <section id="tab-schedule">
+      <div class="no-print" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;" id="statusFilterRow">
+          <button type="button" class="chip selected" data-filter="active">Upcoming Active</button>
+          <button type="button" class="chip" data-filter="all">All Bookings</button>
+          <button type="button" class="chip" data-filter="completed">Completed</button>
+          <button type="button" class="chip" data-filter="cancelled">Cancelled</button>
+        </div>
+        <div style="min-width:240px; flex:1; max-width:320px;">
+          <input type="text" id="searchInput" placeholder="Search customer, vehicle, or ref..." style="padding:8px 13px; font-size:13px;" />
+        </div>
+      </div>
+      <div id="scheduleList"></div>
+    </section>
+
+    <!-- SLOTS -->
+    <section id="tab-slots" class="hidden">
+      <div class="card">
+        <h3 style="margin:0 0 6px; color:var(--ice);">Manage Saturday &amp; Sunday Availability</h3>
+        <p class="section-sub">Tap any open arrival window (or Block Whole Day) to close it on your public booking site immediately.</p>
+        <div id="slotManagerGrid"></div>
+      </div>
+    </section>
+
+    <!-- CLIENTS & ANALYTICS -->
+    <section id="tab-customers" class="hidden">
+      <div class="info-grid" style="margin-bottom:20px;">
+        <div class="card">
+          <h3 style="margin:0 0 12px; color:var(--ice);">Lead Source Breakdown</h3>
+          <div id="analyticsSources"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 12px; color:var(--ice);">Package Popularity &amp; Averages</h3>
+          <div id="analyticsPackages"></div>
+          <div id="analyticsSummaryRow" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12.5px; color:var(--muted);"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 4px; color:var(--ice);">Harbor Club &amp; Commercial Fleet Leads</h3>
+            <p class="section-sub" style="margin:0;">Recurring monthly/quarterly VIP clients &amp; Milford business work-truck fleets.</p>
+          </div>
+          <span class="badge badge-blue" id="clubCountBadge">0 Leads</span>
+        </div>
+        <div id="clubLeadsList"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+          <div>
+            <h3 style="margin:0 0 4px; color:var(--ice);">Priority Weekend Waitlist</h3>
+            <p class="section-sub" style="margin:0;">Drivers waiting for a Saturday or Sunday opening &mdash; tap Copy Opening Text whenever a slot frees up.</p>
+          </div>
+          <span class="badge badge-blue" id="waitlistCountBadge">0 Waiting</span>
+        </div>
+        <div id="waitlistList"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0 0 4px; color:var(--ice);">Client Directory &amp; Repeat Maintenance Follow-Up</h3>
+            <p class="section-sub" style="margin:0;">Every Milford-area client who has booked with you &mdash; tap Copy 60-Day Text to win easy repeat bookings.</p>
+          </div>
+          <a href="/api/admin/export.csv" class="btn btn-secondary btn-sm">Download Full CSV</a>
+        </div>
+        <div id="customersList"></div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="tab-notifications" class="hidden">
+      <div class="card">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0 0 4px; color:var(--ice);">Automated Confirmations, Alerts &amp; 24h Reminders</h3>
+            <p class="section-sub" style="margin:0;">Every email and SMS triggered by bookings appears below.</p>
+          </div>
+          <button type="button" id="runRemindersBtn" class="btn btn-primary btn-sm">Run 24h Reminder Sweep</button>
+        </div>
+        <div id="notificationsList"></div>
+      </div>
+    </section>
+
+    <!-- SETTINGS & AD LINKS -->
+    <section id="tab-settings" class="hidden">
+      <div class="info-grid">
+        <div class="card">
+          <h3 style="margin:0 0 14px; color:var(--ice);">Business &amp; Deposit Settings</h3>
+          <form id="settingsForm">
+            <div class="form-group">
+              <label for="setBizName">Business Name</label>
+              <input type="text" id="setBizName" />
+            </div>
+            <div class="form-group">
+              <label for="setPhone">Owner Mobile Phone</label>
+              <input type="text" id="setPhone" />
+            </div>
+            <div class="form-group">
+              <label for="setEmail">Owner Alert Email</label>
+              <input type="email" id="setEmail" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="setDepositAmount">Booking Deposit ($ USD)</label>
+                <input type="number" id="setDepositAmount" min="0" max="500" />
+              </div>
+              <div class="form-group">
+                <label for="setDepositEnabled">Deposit Required?</label>
+                <select id="setDepositEnabled">
+                  <option value="true">Yes (Prevent No-Shows)</option>
+                  <option value="false">No ($0 Free)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="setZips">Core Service ZIP Codes</label>
+              <textarea id="setZips" rows="2"></textarea>
+            </div>
+            <div class="form-group">
+              <label for="setReviewUrl">Google Review / Instagram Tag Link (for Post-Detail Texts)</label>
+              <input type="text" id="setReviewUrl" placeholder="https://g.page/r/your-google-review-link" />
+            </div>
+            <div class="form-group">
+              <label for="setNewPin">Change Owner PIN (optional)</label>
+              <input type="password" id="setNewPin" inputmode="numeric" placeholder="Leave blank to keep current PIN" />
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div class="card">
+            <h3 style="margin:0 0 8px; color:var(--ice);">Promo &amp; Referral Codes</h3>
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              Create codes for Instagram Stories, Milford door hangers, or neighbor referrals.
+            </p>
+            <div id="promosList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+            <form id="newPromoForm" style="border-top:1px solid var(--border); padding-top:12px;">
+              <div class="form-grid" style="gap:10px;">
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="pCode">New Code</label>
+                  <input type="text" id="pCode" placeholder="SPRING20" required style="padding:8px 11px; font-size:13px; text-transform:uppercase;" />
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="pType">Type</label>
+                  <select id="pType" style="padding:8px 11px; font-size:13px;">
+                    <option value="flat">$ Dollars Off</option>
+                    <option value="percent">% Percent Off</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="pVal">Amount</label>
+                  <input type="number" id="pVal" value="20" min="1" max="150" required style="padding:8px 11px; font-size:13px;" />
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="pMin">Min Total ($)</label>
+                  <input type="number" id="pMin" value="120" min="0" max="500" style="padding:8px 11px; font-size:13px;" />
+                </div>
+                <div class="form-group full" style="margin-bottom:8px;">
+                  <label for="pDesc">Short Description</label>
+                  <input type="text" id="pDesc" placeholder="Spring Milford special ($20 off)" style="padding:8px 11px; font-size:13px;" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Add / Update Code</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px; color:var(--ice);">Digital Gift Certificates Ledger</h3>
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              Track issued gift cards &amp; remaining balances, or issue one manually for cash/Venmo sales.
+            </p>
+            <div id="giftCardsList" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+            <form id="adminGiftForm" style="border-top:1px solid var(--border); padding-top:12px;">
+              <div class="form-grid" style="gap:10px;">
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="agAmount">Amount ($)</label>
+                  <input type="number" id="agAmount" value="249" min="50" max="1000" required style="padding:8px 11px; font-size:13px;" />
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="agRecipient">Recipient Name</label>
+                  <input type="text" id="agRecipient" placeholder="Recipient" required style="padding:8px 11px; font-size:13px;" />
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="agBuyer">Buyer Name</label>
+                  <input type="text" id="agBuyer" placeholder="Buyer" required style="padding:8px 11px; font-size:13px;" />
+                </div>
+                <div class="form-group" style="margin-bottom:8px;">
+                  <label for="agEmail">Buyer Email</label>
+                  <input type="email" id="agEmail" placeholder="buyer@example.com" required style="padding:8px 11px; font-size:13px;" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">+ Issue Gift Certificate</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px; color:var(--ice);">Sync to iPhone / Google Calendar</h3>
+            <p style="font-size:13px; color:var(--muted); margin:0 0 10px;">
+              Subscribe to this private .ics calendar feed so every booked detail appears automatically on your phone calendar:
+            </p>
+            <input type="text" id="calendarFeedInput" readonly style="font-size:12px; margin-bottom:10px;" />
+            <button type="button" class="btn btn-primary btn-sm" id="copyCalUrlBtn">Copy Calendar Feed URL</button>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px; color:var(--ice);">Tracked Links (Instagram, Wix &amp; Ads)</h3>
+            <p style="font-size:13px; color:var(--muted); margin:0 0 12px;">
+              Use these exact links so your dashboard automatically reports which channel drives the most weekend details:
+            </p>
+            <div id="adLinksList" style="display:flex; flex-direction:column; gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="photoModal">
+    <img id="modalImg" src="" alt="Vehicle photo" />
+  </div>
+
+  <!-- Quick-Add DM / Phone Booking Modal -->
+  <div class="modal-backdrop" id="manualModal">
+    <div class="dialog-box" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; color:var(--white); font-size:19px;">Add Instagram DM / Phone Booking</h3>
+        <button type="button" id="closeManualBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">
+        Logging a booking from an Instagram DM or phone call automatically locks that Saturday/Sunday slot on your public booking site.
+      </p>
+      <div id="manualError" class="notice notice-red hidden" style="margin-bottom:12px;"></div>
+      <form id="manualBookingForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="mDate">Weekend Date *</label>
+            <select id="mDate"></select>
+          </div>
+          <div class="form-group">
+            <label for="mSlot">Open Arrival Window *</label>
+            <select id="mSlot"></select>
+          </div>
+          <div class="form-group">
+            <label for="mName">Customer Name *</label>
+            <input type="text" id="mName" placeholder="Alex Miller" required />
+          </div>
+          <div class="form-group">
+            <label for="mPhone">Phone *</label>
+            <input type="tel" id="mPhone" placeholder="(248) 555-0199" autocomplete="tel" maxlength="14" required />
+          </div>
+          <div class="form-group">
+            <label for="mEmail">Email *</label>
+            <input type="email" id="mEmail" placeholder="client@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="mSource">Booked Via</label>
+            <select id="mSource">
+              <option value="ig_dm">Instagram DM (@glossharborco)</option>
+              <option value="phone_call">Phone Call</option>
+              <option value="fb_marketplace">Facebook Marketplace</option>
+              <option value="referral">Local Referral</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mVehicle">Vehicle Year, Make &amp; Model *</label>
+            <input type="text" id="mVehicle" placeholder="2023 Ford F-150" required />
+          </div>
+          <div class="form-group">
+            <label for="mSize">Vehicle Size</label>
+            <select id="mSize">
+              <option value="sedan">Coupe / Sedan</option>
+              <option value="suv" selected>Midsize SUV (+$25)</option>
+              <option value="truck">Full-Size Truck / 3-Row (+$50)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="mPkg">Package</label>
+            <select id="mPkg">
+              <option value="exterior">Exterior Detail ($129+)</option>
+              <option value="interior">Interior Refresh ($149+)</option>
+              <option value="full_harbor" selected>Full Harbor Detail ($249+)</option>
+              <option value="harbor_signature">The Harbor Signature ($349+)</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="mStreet">Street Address *</label>
+            <input type="text" id="mStreet" placeholder="320 Commerce Rd" required />
+          </div>
+          <div class="form-group">
+            <label for="mCity">City *</label>
+            <input type="text" id="mCity" value="Milford" required />
+          </div>
+          <div class="form-group">
+            <label for="mZip">ZIP *</label>
+            <input type="text" id="mZip" value="48381" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:6px;">Lock Slot &amp; Save Booking &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Complete Job & Trigger Review Request Modal -->
+  <div class="modal-backdrop" id="completeModal">
+    <div class="dialog-box" onclick="event.stopPropagation()" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; color:var(--white); font-size:19px;">Complete Detail &amp; Log Payment</h3>
+        <button type="button" id="closeCompleteBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p id="completeJobMeta" style="margin:0 0 14px; font-size:13px; color:var(--ice);"></p>
+      <form id="completeForm">
+        <input type="hidden" id="cBookingId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cFinalPrice">Final Detail Total ($) *</label>
+            <input type="number" id="cFinalPrice" min="0" max="2000" required />
+          </div>
+          <div class="form-group">
+            <label for="cTip">Tip Received ($)</label>
+            <input type="number" id="cTip" value="0" min="0" max="500" />
+          </div>
+          <div class="form-group full">
+            <label for="cMethod">Payment Method</label>
+            <select id="cMethod">
+              <option value="Cash">Cash</option>
+              <option value="Venmo">Venmo</option>
+              <option value="Zelle">Zelle</option>
+              <option value="Card / Stripe">Card / Stripe</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex; align-items:center; gap:10px; margin:4px 0 16px; font-weight:500; cursor:pointer; color:var(--text-soft);">
+          <input type="checkbox" id="cSendReview" checked style="width:17px; height:17px; accent-color:#3a8fb7;" />
+          <span>Send automatic Thank-You + Review &amp; NEIGHBOR20 referral text/email</span>
+        </label>
+        <button type="submit" class="btn btn-green" style="width:100%;">Mark Completed &amp; Add Revenue &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Owner Quick-Reschedule Modal -->
+  <div class="modal-backdrop" id="ownerRescheduleModal">
+    <div class="dialog-box" onclick="event.stopPropagation()" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; color:var(--white); font-size:19px;">Reschedule Appointment</h3>
+        <button type="button" id="closeOwnerResBtn" class="btn btn-secondary btn-sm">Close</button>
+      </div>
+      <p id="ownerResMeta" style="margin:0 0 14px; font-size:13px; color:var(--ice);"></p>
+      <div id="ownerResErr" class="notice notice-red hidden" style="margin-bottom:12px;"></div>
+      <form id="ownerResForm">
+        <input type="hidden" id="rBookingId" />
+        <div class="form-group">
+          <label for="rDate">New Saturday / Sunday</label>
+          <select id="rDate"></select>
+        </div>
+        <div class="form-group">
+          <label for="rSlot">New Open Arrival Window</label>
+          <select id="rSlot"></select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Move Slot &amp; Notify Customer &rarr;</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/static/admin.js"></script>
+</body>
+</html>
