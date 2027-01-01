@@ -1,17 +1,759 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- what the page starts with: the harbor in the evening, moving water drops, and cars that change shape into one another. Other values: see GlossScene, GlossOpening and GlossChange in booking.js -->
+<html lang="en" data-scene="harbor" data-opening="water" data-change="morphpure">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Book weekend mobile auto detailing in Milford, Highland, Commerce, Wixom & Brighton with Gloss Harbor Detail Co." />
-  <title>Gloss Harbor Detail Co. — Mobile Auto Detailing | Milford, MI</title>
-  <link rel="preload" as="image" href="/static/ig/full-raptor.jpg" fetchpriority="high" />
+  <meta name="description" content="Book weekend mobile auto detailing in Milford, Highland, Commerce, Wixom &amp; Brighton with Gloss Harbor Detail Co." />
+  <meta name="theme-color" content="#050d16" />
+  <title>Gloss Harbor Detail Co. | Mobile auto detailing in Milford, MI</title>
+  <!-- these two are written into the page by app.py (delivery.py), together with the open days. So nothing has to be fetched before the first picture -->
+  <link rel="stylesheet" href="/static/first.css" />
+  <script src="/static/first.js"></script>
+  <!-- everything below the first screen: first.js fetches it after the first picture -->
+  <noscript><link rel="stylesheet" href="/static/booking.css" /><style>.hero { background-image: url("/static/brand/opening-water-harbor.webp?2"); } .mobile-bar.away { transform: none; visibility: visible; } @font-face { font-family: "Harbor Sans"; src: url("/static/fonts/harbor-sans.woff2") format("woff2"); font-weight: 400 700; font-stretch: 100% 120%; font-display: swap; } body { font-family: "Harbor Sans", Arial, Roboto, sans-serif; }</style></noscript>
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://glossharborco.com/" />
   <meta property="og:site_name" content="Gloss Harbor Detail Co." />
-  <meta property="og:title" content="Gloss Harbor Detail Co. — Mobile Car Detailing in Milford, MI" />
-  <meta property="og:description" content="Showroom car detailing in your driveway. Scratch-free hand washes &amp; deep interior details every weekend across Milford, Highland, Commerce, Wixom &amp; Brighton." />
+  <meta property="og:title" content="Gloss Harbor Detail Co. | Mobile car detailing in Milford, MI" />
+  <meta property="og:description" content="Hand washes and deep interior details at your home, every weekend, across Milford, Highland, Commerce, Wixom &amp; Brighton." />
   <meta property="og:image" content="https://glossharborco.com/static/ig/full-raptor.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c2338'/%3E%3Ccircle cx='45' cy='27' r='8' fill='%23ffd08a'/%3E%3Cpath d='M7 39C16 34 20 24 32 23C42 22 48 31 58 35' stroke='%23d9ecf5' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M13 47C24 43 40 43 52 46' stroke='%233a8fb7' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <!-- the font never holds anything up: first.js fetches it, on a slow line only when everything that is needed is there, and first.css has stand-ins of the same width until then -->
+  <!-- styles.css is shared with the owner dashboard and ad pages, so this page has sheets of its own -->
+</head>
+<!--
+  PICTURES ON THIS PAGE
+  Everything under "Our work" is a real customer car from @glossharborco.
+  Everything else is made in code. The opening, the evening at the foot of the page and the vehicles are
+  computed from our own 3D cars, water and road dust (tools/car-build, tools/opening) and saved as
+  static/brand/*.webp; what moves in them is drawn live. The harbor's sky and lake come from one free
+  photo of a place that is not ours (CC0). The paint check and the map are drawn in code.
+  No AI-generated photos are used.
+-->
+<body>
+  <a class="skip" href="#bookingTop">Skip to booking</a>
+
+  <header class="top" id="siteTop">
+    <div class="wrap top-row">
+      <a href="/" class="mark" aria-label="Gloss Harbor Detail Co. home">
+        <svg viewBox="0 0 1160 424" fill="currentColor" aria-hidden="true"><circle cx="866" cy="77" r="68" fill="#ffd08a"/><path fill-rule="evenodd" d="m128 141 14-11 16-8 20-7 22-5 26-3 30-2 32 0 36 1 23-17 24-15 26-15 27-12 28-11 29-7 31-5 32-2 38 3 38 7 39 10 131 41 52 14 58 14-39-2-36-5-33-6-30-8-29-8-77-28-32-9-36-6-38-1-40 3-42 8-41 14-40 20-39 26-19 2-81 5-30 3-31 5-31 7zm258-40 12-12 15-11 17-9 19-8 20-6 22-5 24-3 25-1 24 2 23 2 23 4 20 6 19 5 16 6 12 7 9 6 2 4 1 3-1 3-5 4-9 3-6 0-188 0 0-8-4-7-6-4-8-3-18 3-16 6-13 6-9 7zm-34 17 55 2 57 0 259-4 76 0 81 2-329 6-65 0-66-2zm440 32 184-16 0 10-30 5-82 17-18-3zm146-132 4-2 4 1 4 3 4 5 3-6 4-4 5-2 6-2-10 10-7 11-7-10-5-3zm40 26 5-1 4 1 4 3 3 5 4-5 4-5 5-2 6-2-10 10-7 11-8-9-4-4zm-766 346 64-10 73-8 83-5 90-3 97-1 103 3 107 7 111 10-106-6-103-4-101-1-96 2-90 3-84 6-76 6-68 9-5-1-2-3 0-2z"/><path d="m975 102 11 0 0 60-11 0zm59-24 13 0 0 102-13 0zm-74 51 108 0 0 8-108 0z"/><path fill-rule="evenodd" d="m682 139-6 3-12 11-33 34-41 53-5 3-12 3-35 5-14 4-3 2-1 3 1 6 4 4 5 2 5 0 8-5 13-3 8 0 2 2 2 2-3 6-14 11 1 14-7 11-12 26 1 7 3 4 2 1 3 0 8-7 36-56 14-20 9-9 6-2 20-2 18-3 6 0 3 4 0 5-12 23-9 23-5 15-1 13 0 6 4 9 3 1 4-3 3-3 11-33 12-25 14-27 10-12 8-4 10-1 44-4 18 1 7-1-2-2-12-4-22-2-28 1-4-1-3-2 0-4 3-8 26-34 3-6 0-4 0-6-4-3-4-1-4 1-3 2-13 15-35 47-5 6-6 2-16 0-19 5-6-2-1-5 6-11 56-60 4-6 2-6-2-6-5-3zm-462 7-22 6-17 5-14 6-22 11-29 20-24 18-12 11-22 23-14 16-12 18-10 20-6 17-2 19 1 10 5 10 7 9 4 3 4 1 16 4 13 0 16-5 19-8 21-11 8-3 55-36 5-2 1 2-1 2-4 8-30 44-12 20-8 16-1 7 1 4 2 1 2 1 4-1 7-5 12-17 16-25 56-79 17-29 7-4 19-4-1-4-4-4-7-2-10 0-44 4-49 14-20 7-12 6-3 4 0 4 4 4 6 2 8-2 13-7 13-3 24-7 6-1 5 1 2 2-1 3-7 7-10 8-47 33-34 22-28 12-25 8-8 0-4-1-7-4-4-7-2-7 1-10 5-16 6-12 13-22 15-19 19-20 17-15 23-18 27-18 25-12 18-8 24-7 12-1 10 3 3 4 0 4-2 6-4 7-17 20 0 4 1 3 4 1 6-3 6-4 16-12 7-9 3-7 0-8-2-8-2-3-12-10-8-3-10-2zm630 2-2 3 3 3 20 9 14 3 5 0 17-4 13 0 16-2 12 0 7-4 1-3 0-5-1 0zm99 20-6 5-31 43-18 28-18 31-4 7-9 14-25 26-5 2-3-1-2-2-1-4 4-9 18-31 2-9-3-6-11-6-5-5-2-4 1-11-1-4-4-5-5-1-4 2-6 6-1 6-2 16-3 8-27 38-20 19-2 1-3-1-2-4 0-3 7-14 15-27 1-6-2-3-4-3-14-2-10-6-7 0-8 3-11 7-16 15-12 16-8 12-4 11 0 9 3 8 3 4 4 2 4 0 5-1 4-1 8-7 12-13 6-1 3 2 3 13 3 6 8 4 4 0 5-1 12-10 15-15 21-28 13-19 3-1 5-1 3 2 1 7-3 7-12 23-5 15 2 9 2 5 3 3 6 4 4 0 4 0 12-9 7-3 3 2 3 13 4 2 4-1 6-8 3-2 3 2 4 4 6 2 7 0 8-2 12-6 15-12 5-6 17-25 4-2 4-1 3 1 1 1 0 6-6 20-1 8 2 5 3 6 4 6 6 2 8 0 6-1 16-12 26-27 14-5 14-8 21-22 5-2 3 4 0 5-11 19-11 21-3 11 1 7 4 9 7 4 7 1 15-6 20-16 18-17 11-14 1-4 0-1-4 1-48 41-6 1-4-2-1-3 1-5 23-40 5-11-2-7-11-9-4-6 0-3 3-13-2-6-3-2-4-1-6 2-6 5-5 9 0 15-4 8-12 14-7 5-6 3-3-1-2-4 2-14-1-5-7-9-6-3-8-1-5 1-13 9-10 4-13 8-6 2-7-2-11-16-5-2-8 0-18 9-3 0-2-1-1-3 3-6 26-38 19-31 1-6-1-4-3-5zm-594 4-5 2-22 20-22 25-17 21-11 9-2 9-21 34-11 24-3 19 1 5 2 5 4 3 3 1 12-1 10-6 10-8 7-10 6-2 4 2 7 10 5 5 4 1 13-2 9-6 20-21 9-9 17-8 9-8 8-2 5 2 2 5 2 5-1 5-4 7-13 10-15 17-1 3-1 8 1 2 1 0 20 1 13-1 10-6 6-8 4-7 2-7-1-15 4-9 4-4 17-12 6-6 4 0 4 0 7 4 3 4 0 6-3 5-19 12-16 17-3 5 0 9 3 4 4 3 14 5 7 0 6-2 8-3 10-7 8-7 7-12 1-6-1-11 1-4 6-4 14-4 4-4-1-1-5-1-28-1-4-3-4-4-1-6 0-4 2-4 17-13 4-4 3-4 0-4-2-3-2-1-5-1-9 2-14 8-8 8-13 17-14 9-9 9-6 2-4 0-3-2-1-2 0-3 2-8 14-14 3-4 0-6-2-3-2-1-7-1-8 3-24 25-14 11-4 0-2-2-2-15-2-6-3-3-7-4-6 0-6 2-17 9-12 9-9 9-16 21-29 30-7 2-4-1-1-6 4-10 11-19 3-8 8-12 24-28 31-32 17-18 9-11 1-7-2-6-4-3zm5 96 2-1 3 1 1 6 0 2-3 5-6 7-2 3-4 0-2-2-1-3 1-5 6-9zm650 0 3-1 3 1 1 4 0 3-3 10-2 2-4 0-4-4 0-3 3-9zm-270 2 3 0 2 2 0 5-2 4-14 17-8 8-16 13-3 1-2-1-1-2 0-4 12-18 9-10 11-11 5-4zm184 2 3-1 3 2 1 3 0 3-16 22-11 11-14 12-8 3-5-1-2-3 0-6 2-3 7-9 31-30 6-3zm62 22 6 1 4 3 2 6 0 5-7 10-5 4-9 6-5 0-2-3 0-4 2-8 9-16zm-655 2 5 0 2 2 4 6 0 6-3 5-5 4-8 4-4 1-3-4-1-4 8-17 2-3zm149 8 5-1 2 2 2 2 0 5-4 6-12 12-12 4-5 0-2-1-1-2 0-5 8-8 11-10zm-72 16 3 1 1 1 0 3-2 3-5 6-3 2-3 0-1-1-1-3 1-5 4-4z"/></svg>
+      </a>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#services">Packages</a>
+        <a href="#gallery">Our work</a>
+        <a href="#club">Harbor Club</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" id="openManageBtn" class="top-link">Manage booking</button>
+        <a href="tel:+12485208838" class="top-phone" id="headerPhone" aria-label="Call Gloss Harbor Detail Co.">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>(248) 520-8838</span>
+        </a>
+        <a href="#bookingTop" class="btn btn-sun btn-sm">Book</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>A showroom finish, in your own driveway.</h1>
+        <p>Hand washing and deep interior detailing at your home in Milford, Highland, Commerce, Wixom or Brighton. Every Saturday and Sunday, from $129.</p>
+        <div class="hero-cta">
+          <a href="#bookingTop" class="btn btn-sun">Book your weekend detail</a>
+          <a href="#services" class="text-link">See packages and prices</a>
+        </div>
+      </div>
+
+      <div class="dock" id="nextOpen" hidden>
+        <p class="dock-day"><span>Next open day</span><strong id="nextOpenDay"></strong></p>
+        <div class="dock-slots" id="nextOpenSlots"></div>
+        <a href="#bookingTop" class="dock-more">Other weekends</a>
+      </div>
+    </div>
+  </section>
+  <!-- app.py writes the open days and prices in here -->
+  <script type="application/json" id="now"></script>
+  <script>window.GH && GH.start()</script>
+
+  <!-- PACKAGES -->
+  <section class="picker far" id="services">
+    <div class="stage real">
+      <div class="stage-view" id="stageCar">
+        <picture class="stage-still"><source media="(max-width: 720px)" srcset="/static/brand/real-suv-harbor-m.webp?16" width="750" height="1334" /><source media="(max-width: 1240px)" srcset="/static/brand/real-suv-harbor-t.webp?17" width="1480" height="1365" /><source media="(max-width: 1680px)" srcset="/static/brand/real-suv-harbor-s.webp?17" width="1480" height="800" /><img src="/static/brand/real-suv-harbor-l.webp?17" width="2240" height="800" alt="" loading="lazy" decoding="async" fetchpriority="low" /></picture>
+      </div>
+      <div class="cv wrap stage-head">
+        <h2>Pick your vehicle, then what it needs.</h2>
+        <div class="sizes" data-parts id="showcaseSizeSwitcher" role="group" aria-label="Vehicle size">
+          <button type="button" class="size" data-size="sedan" aria-pressed="false"><span class="size-glyph"></span><span class="size-name">Coupe or sedan</span><span class="size-add">Base price</span></button>
+          <button type="button" class="size" data-size="suv" aria-pressed="true"><span class="size-glyph"></span><span class="size-name">Midsize SUV</span><span class="size-add">+$25</span></button>
+          <button type="button" class="size" data-size="truck" aria-pressed="false"><span class="size-glyph"></span><span class="size-name">Truck or 3&#8209;row</span><span class="size-add">+$50</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap picker-body">
+      <div class="cv packs" data-parts id="showcasePkgGrid" role="group" aria-label="Package">
+        <button type="button" class="pack" data-pick-pkg="exterior" aria-pressed="false">
+          <span class="pack-name">Exterior Detail</span>
+          <span class="pack-price" data-pkg-price="exterior">$154</span>
+          <span class="pack-time">About 1.5 hours</span>
+          <span class="pack-line">Hand wash, clean wheels and three months of gloss wax.</span>
+        </button>
+        <button type="button" class="pack" data-pick-pkg="interior" aria-pressed="false">
+          <span class="pack-name">Interior Refresh</span>
+          <span class="pack-price" data-pkg-price="interior">$174</span>
+          <span class="pack-time">About 2 hours</span>
+          <span class="pack-line">Vacuum, steam and a matte finish with no greasy shine.</span>
+        </button>
+        <button type="button" class="pack" data-pick-pkg="full_harbor" aria-pressed="true">
+          <span class="pack-name">Full Harbor Detail</span>
+          <span class="pack-price" data-pkg-price="full_harbor">$274</span>
+          <span class="pack-time">About 3 hours</span>
+          <span class="pack-line">Inside and out. Saves $29 over booking both.</span>
+        </button>
+        <button type="button" class="pack" data-pick-pkg="harbor_signature" aria-pressed="false">
+          <span class="pack-name">The Harbor Signature</span>
+          <span class="pack-price" data-pkg-price="harbor_signature">$374</span>
+          <span class="pack-time">About 4 hours</span>
+          <span class="pack-line">The full detail plus $95 of add-ons and a longer-lasting sealant.</span>
+        </button>
+      </div>
+
+      <div class="cv build">
+        <div class="build-options" data-parts>
+          <div class="build-row">
+            <h3 id="addLabel">Add to it</h3>
+            <div class="toggles" id="showcaseAddonPills" role="group" aria-labelledby="addLabel"></div>
+          </div>
+          <div class="build-row">
+            <h3 id="goalLabel">Not sure? Start with the problem</h3>
+            <div class="goals" id="matcherGoalGrid" role="group" aria-labelledby="goalLabel">
+              <button type="button" data-goal="salt">Road salt and stains</button>
+              <button type="button" data-goal="cabin">Pet hair in the cabin</button>
+              <button type="button" data-goal="gloss">Dull paint and wheels</button>
+              <button type="button" data-goal="full">All of it</button>
+            </div>
+          </div>
+        </div>
+        <div class="build-total">
+          <p id="buildName" aria-live="polite">Full Harbor Detail for a midsize SUV</p>
+          <strong id="buildPrice">$274</strong>
+          <a href="#bookingTop" class="btn btn-sun">Pick a time</a>
+        </div>
+      </div>
+
+      <div class="cv specs">
+        <table class="spec-table" id="specTable" data-sel="full_harbor">
+          <caption>What each package includes</caption>
+          <thead>
+            <tr><th scope="col"><span class="vh">Work</span></th><th scope="col" data-c="exterior">Exterior</th><th scope="col" data-c="interior">Interior</th><th scope="col" data-c="full_harbor">Full Harbor</th><th scope="col" data-c="harbor_signature">Signature</th></tr>
+          </thead>
+          <tbody data-parts>
+            <tr><th scope="row">Snow-foam wash and plush hand dry</th><td data-c="exterior" class="y">Yes</td><td data-c="interior" class="n">No</td><td data-c="full_harbor" class="y">Yes</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Bug and tar removal, wheels, tires, satin tire shine</th><td data-c="exterior" class="y">Yes</td><td data-c="interior" class="n">No</td><td data-c="full_harbor" class="y">Yes</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Paint protection</th><td data-c="exterior">Gloss wax</td><td data-c="interior" class="n">No</td><td data-c="full_harbor">Gloss wax</td><td data-c="harbor_signature">Mirror sealant</td></tr>
+            <tr><th scope="row">Deep vacuum and compressed-air blowout</th><td data-c="exterior" class="n">No</td><td data-c="interior" class="y">Yes</td><td data-c="full_harbor" class="y">Yes</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Steam-cleaned mats, vents and cupholders</th><td data-c="exterior" class="n">No</td><td data-c="interior" class="y">Yes</td><td data-c="full_harbor" class="y">Yes</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Matte UV finish on leather, dash and trim, clean glass</th><td data-c="exterior" class="n">No</td><td data-c="interior" class="y">Yes</td><td data-c="full_harbor" class="y">Yes</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Door jambs and exterior trim</th><td data-c="exterior" class="n">No</td><td data-c="interior" class="n">No</td><td data-c="full_harbor" class="y">Yes</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Clay bar, for glass-smooth paint</th><td data-c="exterior">+$45</td><td data-c="interior">+$45</td><td data-c="full_harbor">+$45</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Heavy stain and winter salt extraction</th><td data-c="exterior">+$50</td><td data-c="interior">+$50</td><td data-c="full_harbor">+$50</td><td data-c="harbor_signature" class="y">Yes</td></tr>
+            <tr><th scope="row">Pet hair removal</th><td data-c="exterior">+$40</td><td data-c="interior">+$40</td><td data-c="full_harbor">+$40</td><td data-c="harbor_signature">+$40</td></tr>
+          </tbody>
+        </table>
+        <p class="spec-foot"><a href="#checklist" class="text-link">See the full 18-point checklist</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 18 POINTS: each clip is drawn and recorded by tools/point-clips -->
+  <section class="points far" id="checklist" aria-labelledby="pointsTitle">
+    <div class="wrap">
+      <div class="cv points-head">
+        <h2 id="pointsTitle">All 18 points</h2>
+        <p><span class="points-more">Every Full Harbor Detail and Harbor Signature follows these steps. </span>Choose one to watch it.</p>
+      </div>
+      <div class="points-box" id="points">
+        <div class="points-view">
+          <div class="points-stage"><picture class="on"><source media="(max-width: 720px)" type="image/avif" srcset="/static/points/01-m-a.avif?v=my0101a" /><source media="(max-width: 720px)" srcset="/static/points/01-m-a.webp?v=my0101a" /><source type="image/avif" srcset="/static/points/01-s-a.avif?v=my0101a 1x, /static/points/01-a.avif?v=my0101a 2x" /><img src="/static/points/01-a.webp?v=my0101a" width="1280" height="1000" alt="" loading="lazy" decoding="async" /></picture></div>
+          <div class="points-bar cv">
+            <button type="button" class="points-play" aria-label="Pause"><span>Watch again</span></button>
+            <input type="range" class="points-seek" min="0" max="1000" value="0" aria-label="Move through this step" />
+            <button type="button" class="points-next">Next</button>
+          </div>
+        </div>
+        <p class="points-now" aria-live="polite"></p>
+        <div class="cv points-list" data-parts>
+          <h3 id="pointsOut">Outside</h3>
+          <ol aria-labelledby="pointsOut">
+            <li><button type="button" data-point="1"><i>1</i><span>Pre-rinse and thick pH-neutral snow-foam soak</span></button></li>
+            <li><button type="button" data-point="2"><i>2</i><span>Wheel faces, barrels, lug nuts and wells scrubbed</span></button></li>
+            <li><button type="button" data-point="3"><i>3</i><span>Two-bucket microfiber hand wash, no brushes</span></button></li>
+            <li><button type="button" data-point="4"><i>4</i><span>Bug splatter, tar and road film removed</span></button></li>
+            <li><button type="button" data-point="5"><i>5</i><span>Door jambs, trunk seals and fuel door degreased</span></button></li>
+            <li><button type="button" data-point="6"><i>6</i><span>Microfiber towel dry, emblems blown out with air</span></button></li>
+            <li><button type="button" data-point="7"><i>7</i><span>Gloss wax applied by hand, or ceramic mirror sealant</span></button></li>
+            <li><button type="button" data-point="8"><i>8</i><span>Satin tire and trim dressing that won&rsquo;t sling</span></button></li>
+            <li><button type="button" data-point="9"><i>9</i><span>Clay bar paint decontamination <em>Signature</em></span></button></li>
+          </ol>
+          <h3 id="pointsIn">Inside</h3>
+          <ol start="10" aria-labelledby="pointsIn">
+            <li><button type="button" data-point="10"><i>10</i><span>Compressed-air blowout of tracks, vents and seams</span></button></li>
+            <li><button type="button" data-point="11"><i>11</i><span>Multi-pass vacuum of carpets, seats and cargo area</span></button></li>
+            <li><button type="button" data-point="12"><i>12</i><span>Floor liners and all-weather mats deep scrubbed</span></button></li>
+            <li><button type="button" data-point="13"><i>13</i><span>High-temp steam on cupholders, switches and wheel</span></button></li>
+            <li><button type="button" data-point="14"><i>14</i><span>Dash, doors and console brushed and dressed matte</span></button></li>
+            <li><button type="button" data-point="15"><i>15</i><span>Leather pH-cleaned and conditioned, no grease</span></button></li>
+            <li><button type="button" data-point="16"><i>16</i><span>Screens and piano-black trim safely polished</span></button></li>
+            <li><button type="button" data-point="17"><i>17</i><span>Interior glass and mirrors cleaned streak-free</span></button></li>
+            <li><button type="button" data-point="18"><i>18</i><span>Hot-water salt and heavy stain extraction <em>Signature</em></span></button></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL WORK: customer cars from @glossharborco. Keep this section real. -->
+  <section class="work far" id="gallery">
+    <div class="wrap">
+      <div class="cv section-head">
+        <h2>Our work</h2>
+        <p>Real cars, detailed around Milford and posted to our Instagram. Tap a photo to watch the reel.</p>
+        <a href="https://www.instagram.com/glossharborco/" target="_blank" rel="noopener" class="text-link">Follow @glossharborco</a>
+      </div>
+
+      <!-- To make a reel play on this page, put its video in static/reels/ and name it in data-video, for example data-video="/static/reels/raptor.mp4".
+           data-embed marks a reel Instagram lets other sites play. A photo with neither opens Instagram. -->
+      <div class="cv work-grid" data-parts>
+        <a class="shot shot-lead" href="https://www.instagram.com/glossharborco/reel/DdTr-nDJDq8/" target="_blank" rel="noopener" data-reel data-video="">
+          <span class="shot-img"><picture><source type="image/avif" srcset="/static/ig/real-raptor-clean-640.avif 640w, /static/ig/real-raptor-clean.avif 900w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1060px) calc(100vw - 95px), 622px" /><img src="/static/ig/real-raptor-clean.jpg" width="900" height="848" alt="2020 Ford Raptor covered in snow foam in a driveway" loading="lazy" decoding="async" /></picture><span class="play"><span class="play-word">Watch on Instagram</span></span></span>
+          <span class="shot-cap"><strong>2020 Ford Raptor</strong><span>Full detail, mid snow-foam</span></span>
+        </a>
+
+        <figure class="ba">
+          <div class="ba-stage" id="baStage">
+            <picture><source type="image/avif" srcset="/static/ig/real-crosstrek-before.avif" /><img loading="lazy" decoding="async" id="baBeforeImg" src="/static/ig/real-crosstrek-before.jpg" width="488" height="143" alt="Subaru Crosstrek with dried mud along the doors before detailing" /></picture>
+            <span class="ba-tag">Before</span>
+            <div class="ba-after" id="baAfterClip">
+              <picture><source type="image/avif" srcset="/static/ig/real-crosstrek-after.avif" /><img loading="lazy" decoding="async" id="baAfterImg" src="/static/ig/real-crosstrek-after.jpg" width="488" height="144" alt="The same Subaru Crosstrek clean after detailing" /></picture>
+              <span class="ba-tag">After</span>
+              <span class="ba-tag ba-tag-right">After</span>
+            </div>
+            <div class="ba-line" id="baDivider"></div>
+            <div class="ba-knob" id="baHandle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></div>
+            <input type="range" min="2" max="98" value="52" id="baRange" aria-label="Compare before and after" />
+          </div>
+          <figcaption class="shot-cap"><strong>Subaru Crosstrek</strong><span>Before and after. Drag to compare.</span></figcaption>
+        </figure>
+
+        <a class="shot" href="https://www.instagram.com/glossharborco/reel/Dc97gNApllN/" target="_blank" rel="noopener" data-reel data-video="">
+          <span class="shot-img"><picture><source type="image/avif" srcset="/static/ig/real-crosstrek-clean-400.avif 400w, /static/ig/real-crosstrek-clean.avif 729w" sizes="(max-width: 720px) 50vw, (max-width: 1060px) 342px, 290px" /><img src="/static/ig/real-crosstrek-clean.jpg" width="729" height="669" alt="Side of a gray 2024 Subaru Crosstrek after a full detail" loading="lazy" decoding="async" /></picture><span class="play"><span class="play-word">Watch on Instagram</span></span></span>
+          <span class="shot-cap"><strong>2024 Subaru Crosstrek</strong><span>Full Harbor Detail</span></span>
+        </a>
+        <a class="shot" href="https://www.instagram.com/glossharborco/reel/DeX7zUXpleU/" target="_blank" rel="noopener" data-reel data-video="" data-embed>
+          <span class="shot-img"><picture><source type="image/avif" srcset="/static/ig/real-sierra-clean-400.avif 400w, /static/ig/real-sierra-clean.avif 732w" sizes="(max-width: 720px) 48vw, (max-width: 1060px) 298px, 253px" /><img src="/static/ig/real-sierra-clean.jpg" width="732" height="774" alt="Driver footwell and dash of a 2024 GMC Sierra AT4" loading="lazy" decoding="async" /></picture><span class="play"><span class="play-word">Watch on Instagram</span></span></span>
+          <span class="shot-cap"><strong>2024 GMC Sierra AT4</strong><span>Interior detail</span></span>
+        </a>
+        <a class="shot" href="https://www.instagram.com/glossharborco/reel/DdBhDcKJadL/" target="_blank" rel="noopener" data-reel data-video="">
+          <span class="shot-img"><picture><source type="image/avif" srcset="/static/ig/real-escape-clean-400.avif 400w, /static/ig/real-escape-clean.avif 732w" sizes="(max-width: 720px) calc(100vw - 40px), (max-width: 1060px) 341px, 289px" /><img src="/static/ig/real-escape-clean.jpg" width="732" height="675" alt="Clean dash and steering wheel of a 2020 Ford Escape" loading="lazy" decoding="async" /></picture><span class="play"><span class="play-word">Watch on Instagram</span></span></span>
+          <span class="shot-cap"><strong>2020 Ford Escape</strong><span>Interior Refresh</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <main class="booking far unset" id="bookingTop">
+    <div class="wrap">
+      <div class="cv section-head">
+        <h2>Book your weekend detail</h2>
+        <p>We work Saturdays and Sundays, with three arrival windows a day. You can move it later if plans change. <button type="button" class="text-link" id="bookManageBtn">Already booked? Move or cancel it</button></p>
+      </div>
+
+      <div class="booking-layout">
+        <div class="cv panel" data-parts>
+          <ol class="steps" id="stepperBar">
+            <li><button type="button" class="step-pill active" data-step="1">Day and time</button></li>
+            <li><button type="button" class="step-pill" data-step="2">Vehicle</button></li>
+            <li><button type="button" class="step-pill" data-step="3">Address</button></li>
+            <li><button type="button" class="step-pill" data-step="4">Confirm</button></li>
+          </ol>
+
+          <div class="mini-status" id="mobileWizardStatus">
+            <span id="mobWizSlot">Pick a day</span>
+            <strong id="mobWizTotal">$274</strong>
+          </div>
+
+          <div id="globalAlert" class="notice notice-red" role="alert" hidden></div>
+
+          <!-- STEP 1 -->
+          <div class="wizard-step" id="step1" data-parts>
+            <h3>When works for you?</h3>
+            <div id="weekendPairs" class="weekends"><p class="quiet">Loading open weekends...</p></div>
+            <button type="button" id="toggleMoreWeekends" class="text-link" hidden>Show later weekends</button>
+
+            <div id="slotPickerWrap" class="slot-wrap" hidden>
+              <h4>Arrival window for <span id="selectedDayLabel"></span></h4>
+              <div id="slotsGrid" class="slots"></div>
+            </div>
+
+            <div class="step-nav">
+              <p class="quiet">Weekend full? <button type="button" id="openWaitlistBtn" class="text-link">Join the waitlist</button></p>
+              <button type="button" class="btn btn-sun" id="toStep2Btn">Next: vehicle and package</button>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="wizard-step" id="step2" hidden>
+            <h3>What are we detailing?</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="vehicleInfo">Year, make and model</label>
+                <input type="text" id="vehicleInfo" placeholder="2024 GMC Sierra 1500 AT4" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="conditionNotes">Anything to focus on? <em>Optional</em></label>
+                <input type="text" id="conditionNotes" placeholder="Winter salt on the mats, pet hair" />
+              </div>
+            </div>
+
+            <h4>Size</h4>
+            <div id="sizeGrid" class="size-grid" role="group" aria-label="Vehicle size"></div>
+
+            <h4>Package</h4>
+            <div id="packageGrid" class="package-grid" role="group" aria-label="Package"></div>
+
+            <h4>Add-ons <em>Optional</em></h4>
+            <div id="addonGrid" class="addon-grid" role="group" aria-label="Add-ons"></div>
+
+            <div class="extra">
+              <label class="check">
+                <input type="checkbox" id="addSecondVehicleCheck" />
+                <span><strong>Add a second vehicle in the same driveway</strong><span class="quiet">Booked back to back, $25 off</span></span>
+              </label>
+              <div id="secondVehicleFields" class="form-grid" hidden>
+                <div class="field full">
+                  <label for="secondVehicleInfo">Second vehicle year, make and model</label>
+                  <input type="text" id="secondVehicleInfo" placeholder="2023 Subaru Crosstrek" />
+                </div>
+                <div class="field">
+                  <label for="secondVehicleSize">Size</label>
+                  <select id="secondVehicleSize">
+                    <option value="sedan">Coupe / Sedan (+$0)</option>
+                    <option value="suv" selected>Midsize SUV / Crossover (+$25)</option>
+                    <option value="truck">Full-Size Truck / 3-Row SUV (+$50)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="secondPackageId">Package</label>
+                  <select id="secondPackageId">
+                    <option value="exterior">Exterior Detail ($129+)</option>
+                    <option value="interior">Interior Refresh ($149+)</option>
+                    <option value="full_harbor" selected>Full Harbor Detail ($249+)</option>
+                    <option value="harbor_signature">The Harbor Signature ($349+)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <details class="extra">
+              <summary>Add photos of the vehicle <em>Optional, up to 5</em></summary>
+              <button type="button" class="drop" id="uploadDropzone">
+                <strong>Choose photos</strong>
+                <span class="quiet">or drag them here. JPG, PNG or WebP.</span>
+              </button>
+              <input type="file" id="photoInput" accept="image/*" multiple hidden />
+              <p id="uploadStatus" class="quiet" aria-live="polite"></p>
+              <div id="photoPreviews" class="thumbs"></div>
+            </details>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-line" id="backToStep1Btn">Back</button>
+              <button type="button" class="btn btn-sun" id="toStep3Btn">Next: address</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="wizard-step" id="step3" hidden>
+            <h3>Where should we meet you?</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="customerName">Full name</label>
+                <input type="text" id="customerName" placeholder="Jordan Smith" autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="customerPhone">Mobile phone</label>
+                <input type="tel" id="customerPhone" placeholder="(248) 555-1234" autocomplete="tel" />
+              </div>
+              <div class="field full">
+                <label for="customerEmail">Email</label>
+                <input type="email" id="customerEmail" placeholder="jordan@example.com" autocomplete="email" />
+              </div>
+              <div class="field full">
+                <label for="addressStreet">Street address</label>
+                <input type="text" id="addressStreet" placeholder="412 N Main St" autocomplete="street-address" />
+              </div>
+              <div class="field">
+                <label for="addressZip">ZIP code</label>
+                <input type="text" id="addressZip" placeholder="48381" maxlength="10" inputmode="numeric" autocomplete="postal-code" />
+              </div>
+              <div class="field">
+                <label for="addressCity">City</label>
+                <input type="text" id="addressCity" placeholder="Milford" autocomplete="address-level2" />
+              </div>
+              <div id="zipFeedback" class="notice full" aria-live="polite" hidden></div>
+              <div class="field full">
+                <label for="accessNotes">Driveway or parking notes <em>Optional</em></label>
+                <input type="text" id="accessNotes" placeholder="Outdoor spigot by the garage, gate code, where to park" />
+              </div>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="smsOptIn" checked />
+              <span>Text me a confirmation, a reminder 24 hours before, and a message when you&rsquo;re on the way.</span>
+            </label>
+            <div class="step-nav">
+              <button type="button" class="btn btn-line" id="backToStep2Btn">Back</button>
+              <button type="button" class="btn btn-sun" id="toStep4Btn">Next: review</button>
+            </div>
+          </div>
+
+          <!-- STEP 4 -->
+          <div class="wizard-step" id="step4" hidden>
+            <h3>Check it over</h3>
+            <div class="rows" id="bookingSummary"></div>
+
+            <div class="promo">
+              <label for="promoInput">Promo, referral or gift card code <em>Optional</em></label>
+              <div class="promo-row">
+                <input type="text" id="promoInput" placeholder="WELCOME15" autocomplete="off" />
+                <button type="button" id="applyPromoBtn" class="btn btn-line">Apply</button>
+                <button type="button" id="removePromoBtn" class="btn btn-line" hidden>Remove</button>
+              </div>
+              <div id="promoFeedback" class="notice" aria-live="polite" hidden></div>
+            </div>
+
+            <div id="depositBox" class="due">
+              <p><strong id="depositAmountBadge">$0 due today</strong><span id="depositExplain"></span></p>
+              <div id="demoDepositWrap" hidden><input type="checkbox" id="demoDepositCheck" checked tabindex="-1" aria-hidden="true" /></div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-line" id="backToStep3Btn">Back</button>
+              <button type="button" class="btn btn-sun btn-lg" id="confirmBookingBtn">Reserve my window</button>
+            </div>
+          </div>
+
+          <!-- CONFIRMED -->
+          <div class="wizard-step" id="stepConfirmed" hidden>
+            <h3 id="confirmedTitle">You&rsquo;re booked</h3>
+            <p class="lead" id="confirmedLead"></p>
+            <div class="rows" id="confirmedDetails"></div>
+            <div class="done-actions">
+              <a id="downloadIcsBtn" href="#" class="btn btn-sun">Add to calendar</a>
+              <a id="viewReceiptBtn" href="#" target="_blank" rel="noopener" class="btn btn-line">View receipt</a>
+              <button type="button" class="btn btn-line" id="copyRefBtn">Copy reference code</button>
+              <button type="button" class="btn btn-line" id="bookAnotherBtn">Book another vehicle</button>
+            </div>
+            <p class="done-manage"><button type="button" class="text-link" id="confirmedManageBtn">Move or cancel this booking</button></p>
+          </div>
+        </div>
+
+        <aside class="rail" id="summaryRail" aria-label="Your booking so far">
+          <div class="rail-car" id="railCar"></div>
+          <div class="cv rail-body" data-parts>
+            <dl>
+              <div><dt>Day</dt><dd id="railDate">Pick a day</dd></div>
+              <div><dt>Arrival</dt><dd id="railSlot">Pick a window</dd></div>
+              <div><dt>Vehicle</dt><dd id="railSize">Midsize SUV (+$25)</dd></div>
+              <div><dt>Package</dt><dd id="railPkg">Full Harbor Detail</dd></div>
+              <div id="railAddonRow" hidden><dt>Add-ons</dt><dd id="railAddons">None</dd></div>
+              <div id="railSecondRow" hidden><dt>Second vehicle</dt><dd id="railSecondVal"></dd></div>
+              <div id="railPromoRow" hidden><dt id="railPromoLabel">Promo</dt><dd id="railPromoVal"></dd></div>
+            </dl>
+            <p class="rail-total"><span>Estimated total</span><strong id="railTotal">$274</strong></p>
+            <dl class="rail-due">
+              <div><dt>Due today</dt><dd id="railDeposit">$0</dd></div>
+              <div><dt>After you&rsquo;ve looked it over</dt><dd id="railBalance">$274</dd></div>
+            </dl>
+            <p class="rail-note">Free to reschedule up to 24 hours before.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- WHAT HAPPENS NEXT: dates follow whatever is selected in the booking form -->
+  <section class="after far" id="how-it-works">
+    <div class="wrap">
+      <h2>What happens after you book</h2>
+      <div class="days-sky">
+        <picture><source type="image/avif" srcset="/static/brand/points-evening-s.avif 1x, /static/brand/points-evening.avif 2x" /><img src="/static/brand/points-evening.webp?2" width="2496" height="440" alt="" loading="lazy" decoding="async" /></picture>
+        <svg class="day-arc" viewBox="0 0 1280 236" aria-hidden="true">
+          <defs><linearGradient id="arcLine" x1="0" x2="1"><stop offset="0" stop-color="#b8ddeb" stop-opacity=".75"/><stop offset=".6" stop-color="#ffd9a3" stop-opacity=".85"/><stop offset="1" stop-color="#ffe3b4"/></linearGradient></defs>
+          <path d="M8 201C8 96 228 12 500 12S880 22 966 68" fill="none" stroke="url(#arcLine)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 9"/>
+          <path d="M336 28V201M664 16.3V201" stroke="#cfe6f0" stroke-opacity=".34" stroke-width="1.5"/>
+          <g fill="#0f3049" stroke="#cfe6f0" stroke-width="3"><circle cx="8" cy="201" r="8"/><circle cx="336" cy="28" r="8"/><circle cx="664" cy="16.3" r="8"/></g>
+        </svg>
+      </div>
+      <ol class="cv timeline" data-parts>
+        <li><span class="when">Right away</span><p><span id="tlSent">You get a text and an email with your reference code.</span> Use it to move or cancel the booking yourself.</p></li>
+        <li><span class="when" id="tlReminder">The day before</span><p><span id="tlAhead">A reminder arrives 24 hours ahead.</span> Take out valuables and loose papers. We&rsquo;ll handle the rest.</p></li>
+        <li><span class="when" id="tlArrive">Your window</span><p><span id="tlWay">We text when we&rsquo;re on the way, then pull</span> into your driveway with the equipment. If there&rsquo;s a spigot or an outlet we can use, it speeds things up.</p></li>
+        <li><span class="when" id="tlDone">When it&rsquo;s done</span><p>Walk around the car with us. You pay the balance once you&rsquo;ve looked it over.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY BY HAND -->
+  <section class="why far" id="why">
+    <div class="cv wrap why-head">
+      <h2>Why we wash by hand</h2>
+      <p>Detailers check paint by holding a lamp over it. Here&rsquo;s one car, split down the middle, with the same lamp on both sides. Move it around.</p>
+    </div>
+    <div class="lamp" id="lamp">
+      <canvas id="inspectPaint" aria-hidden="true"></canvas>
+    </div>
+    <div class="wrap">
+      <table class="cv versus">
+        <thead><tr><td></td><th scope="col">Automatic tunnel wash<span>Hairline scratches scatter the lamp into rings.</span></th><th scope="col">Gloss Harbor<span>Clear enough to count the LEDs.</span></th></tr></thead>
+        <tbody data-parts>
+          <tr><th scope="row">Paint</th><td>Stiff nylon brushes drag grit across the clear coat and leave swirl marks.</td><td>A pH-neutral snow-foam soak, then a plush microfiber hand wash. No brushes.</td></tr>
+          <tr><th scope="row">Protection</th><td>High-alkaline soap strips wax and fades black trim.</td><td>Hand-applied gloss wax, or a sealant that beads water for months.</td></tr>
+          <tr><th scope="row">Cabin</th><td>You vacuum it yourself.</td><td>Vacuumed, steam-cleaned, salt extracted and finished matte.</td></tr>
+          <tr><th scope="row">Your weekend</th><td>Spent in line.</td><td>Spent at home.</td></tr>
+        </tbody>
+      </table>
+      <p class="fine">The car above is a 3D illustration of what brushes do to paint, not a photo.</p>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section class="club far" id="club">
+    <div class="wrap">
+      <div class="cv section-head">
+        <h2>Harbor Club and fleet plans</h2>
+        <p>Regular care for one car or a row of work trucks. Nothing is charged when you ask. Hudson texts back to set up a schedule.</p>
+      </div>
+      <div class="plans">
+        <article class="cv plan">
+          <div class="plan-price"><strong>$99</strong><span>a month</span></div>
+          <div class="plan-copy"><h3>Monthly maintenance</h3><p>One maintenance wash and cabin reset every month, with priority weekend scheduling. Starts after any full detail. Sedan rate shown, SUVs are $15 more. Pause or cancel any time.</p></div>
+          <button type="button" class="btn btn-line" data-open-club="monthly_club">Join monthly</button>
+        </article>
+        <article class="cv plan">
+          <div class="plan-price"><strong>$199</strong><span>a quarter</span></div>
+          <div class="plan-copy"><h3>Quarterly Michigan plan</h3><p>Four inside-and-out details a year: a spring salt flush, summer gloss, fall sealant and winter prep. We remind you and hold the slot. Saves about $200 a year over booking four Full Harbor Details.</p></div>
+          <button type="button" class="btn btn-line" data-open-club="quarterly_club">Request quarterly</button>
+        </article>
+        <article class="cv plan">
+          <div class="plan-price"><strong>Quote</strong><span>3 or more vehicles</span></div>
+          <div class="plan-copy"><h3>Work trucks and fleets</h3><p>Volume pricing for trucks, vans and realtor SUVs around Oakland County. We come to your lot on the weekend and send one set of printable receipts.</p></div>
+          <button type="button" class="btn btn-line" data-open-club="commercial_fleet">Get a fleet quote</button>
+        </article>
+        <article class="cv plan">
+          <div class="plan-price"><strong>Gift</strong><span>$50 to $1,000</span></div>
+          <div class="plan-copy"><h3>Gift certificates</h3><p>A digital certificate you can print or text. It never expires and works for any open Saturday or Sunday.</p></div>
+          <button type="button" class="btn btn-line" id="openGiftCardBtn">Give a detail</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA -->
+  <section class="area far" id="coverage">
+    <div class="chart" id="areaChart" role="img" aria-label="Relief map of the 17 ZIP codes we serve around Milford, from Hartland and White Lake in the north to South Lyon and Novi in the south, and west to Brighton"></div>
+    <div class="cv wrap area-copy" data-parts>
+      <h2>Do we come to you?</h2>
+      <p>We&rsquo;re based in Milford, and there&rsquo;s no travel fee in the area shown here. Enter your ZIP, or tap it on the map.</p>
+      <div class="zip-form">
+        <label class="vh" for="quickZipInput">ZIP code</label>
+        <input type="text" id="quickZipInput" placeholder="48381" maxlength="5" inputmode="numeric" autocomplete="postal-code" />
+        <button type="button" id="quickZipBtn" class="btn btn-sun">Check</button>
+      </div>
+      <div id="quickZipResult" class="notice" aria-live="polite" hidden></div>
+      <p class="towns">Milford, Highland, Commerce Township, Wixom, Brighton, White Lake, South Lyon, New Hudson, Novi, Hartland and Walled Lake.</p>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section class="faq far" id="faq">
+    <div class="wrap faq-grid">
+      <div class="cv faq-head">
+        <h2>Questions</h2>
+        <p>Something else? Call or text <a href="tel:+12485208838">(248)&nbsp;520-8838</a>.</p>
+      </div>
+      <div class="cv faq-list" data-parts>
+        <details open>
+          <summary>What if it rains or snows on my slot?</summary>
+          <p>If the weather stops us working outside and there&rsquo;s no garage space, we&rsquo;ll move you to the next open Saturday or Sunday at no charge.</p>
+        </details>
+        <details>
+          <summary>Does my deposit come off the price?</summary>
+          <p>Yes. All of it goes toward your total on the day. Rescheduling is free with at least 24 hours&rsquo; notice.</p>
+        </details>
+        <details>
+          <summary>How long does it take?</summary>
+          <p>Exterior Details and Interior Refreshes usually take 1.5 to 2.5 hours. Full Harbor Details and The Harbor Signature take about 3 to 4, depending on size and condition.</p>
+        </details>
+        <details>
+          <summary>What should I do before you arrive?</summary>
+          <p>Take valuables and loose papers out of the seats and center console. We handle the vacuuming, steam, stains and exterior.</p>
+        </details>
+        <details>
+          <summary>Do you need my hose or an outlet?</summary>
+          <p>If you have an outdoor spigot or a driveway outlet, it speeds things up. Mention it in your driveway notes, or tell us if you don&rsquo;t have one and we&rsquo;ll plan around it.</p>
+        </details>
+        <details>
+          <summary>Which towns do you cover?</summary>
+          <p>Milford, Highland, Commerce Township, Wixom, Brighton, White Lake, South Lyon, New Hudson, Novi, Hartland and Walled Lake.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot far">
+    <div class="cv wrap foot-grid" data-parts>
+      <div class="foot-mark">
+        <img src="/static/brand/logo-small.svg" width="1160" height="424" alt="Gloss Harbor" loading="lazy" decoding="async" />
+        <p><span id="footerBrand">Gloss Harbor Detail Co.</span><br />Cleaner rides, better views.</p>
+      </div>
+      <div class="foot-col">
+        <a class="foot-phone" href="tel:+12485208838">(248) 520-8838</a>
+        <p>Call or text. Weekend appointments from Milford, Michigan.</p>
+        <a href="#bookingTop" class="btn btn-sun">Book a weekend</a>
+      </div>
+      <ul class="foot-links">
+        <li><button type="button" id="footerManageBtn">Manage or reschedule a booking</button></li>
+        <li><button type="button" id="footerGiftBtn">Gift certificates</button></li>
+        <li><a href="https://www.instagram.com/glossharborco/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.glossharborco.com" target="_blank" rel="noopener">glossharborco.com</a></li>
+        <li><a href="/admin">Owner login</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <div class="mobile-bar away cv" id="mobileBookBar">
+    <p><span id="mobPkgName">Full Harbor Detail</span><strong id="mobPkgPrice">$274</strong></p>
+    <a href="#bookingTop" class="btn btn-sun">Book</a>
+  </div>
+
+  <!-- DIALOGS -->
+  <dialog class="reel" id="reelBox" aria-labelledby="reelTitle">
+    <div class="reel-head"><h3 id="reelTitle"></h3><button type="button" class="sheet-close reel-close" aria-label="Close"></button></div>
+    <div class="reel-frame"></div>
+    <p class="reel-foot"><a class="text-link reel-out" href="https://www.instagram.com/glossharborco/" target="_blank" rel="noopener">Open on Instagram</a></p>
+  </dialog>
+
+  <!-- booking-form.js takes these out when the form is needed. Until then the browser does not have to look at their 18 fields -->
+  <template id="sheets">
+  <dialog class="sheet" id="manageModal" aria-labelledby="manageTitle">
+    <div class="sheet-head"><h3 id="manageTitle">Manage your booking</h3><button type="button" class="sheet-close" data-close aria-label="Close"></button></div>
+    <p class="quiet">Enter your reference code and the email or phone number you booked with.</p>
+    <div id="manageAlert" class="notice" role="alert" hidden></div>
+    <form id="manageLookupForm">
+      <div class="form-grid">
+        <div class="field"><label for="manageRefInput">Reference code</label><input type="text" id="manageRefInput" placeholder="GHD-270102-A2A5" required /></div>
+        <div class="field"><label for="manageContactInput">Email or phone</label><input type="text" id="manageContactInput" placeholder="you@example.com" required /></div>
+      </div>
+      <button type="submit" class="btn btn-sun btn-wide">Find my booking</button>
+    </form>
+    <div id="manageResultBox" hidden>
+      <div class="rows" id="manageSummaryRows"></div>
+      <div id="manageActionsArea">
+        <h4>Move it to another open window</h4>
+        <div class="form-grid">
+          <div class="field"><label for="rescheduleDateSel">Day</label><select id="rescheduleDateSel"></select></div>
+          <div class="field"><label for="rescheduleSlotSel">Arrival window</label><select id="rescheduleSlotSel"></select></div>
+        </div>
+        <button type="button" id="confirmRescheduleBtn" class="btn btn-sun btn-wide">Move booking</button>
+        <div class="sheet-foot">
+          <a id="manageIcsBtn" href="#" class="text-link">Add to calendar</a>
+          <button type="button" id="cancelMyBookingBtn" class="text-link danger">Cancel booking</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="giftCardModal" aria-labelledby="giftTitle">
+    <div class="sheet-head"><h3 id="giftTitle">Give a detail</h3><button type="button" class="sheet-close" data-close aria-label="Close"></button></div>
+    <div id="giftError" class="notice notice-red" role="alert" hidden></div>
+    <form id="giftCardForm">
+      <p class="quiet">Sedan prices shown. Add $25 for an SUV or $50 for a full-size truck.</p>
+      <div class="gift-amounts" id="giftAmountGrid">
+        <button type="button" data-amt="129" aria-pressed="false"><strong>$129</strong><span>Exterior</span></button>
+        <button type="button" data-amt="149" aria-pressed="false"><strong>$149</strong><span>Interior</span></button>
+        <button type="button" data-amt="249" aria-pressed="true"><strong>$249</strong><span>Full Harbor</span></button>
+        <button type="button" data-amt="349" aria-pressed="false"><strong>$349</strong><span>Signature</span></button>
+      </div>
+      <div class="form-grid">
+        <div class="field"><label for="gcAmount">Or any amount, $50 to $1,000</label><input type="number" id="gcAmount" value="249" min="50" max="1000" required /></div>
+        <div class="field"><label for="gcRecipientName">Their name</label><input type="text" id="gcRecipientName" required /></div>
+        <div class="field"><label for="gcBuyerName">Your name</label><input type="text" id="gcBuyerName" autocomplete="name" required /></div>
+        <div class="field"><label for="gcBuyerEmail">Your email, for the receipt</label><input type="email" id="gcBuyerEmail" autocomplete="email" required /></div>
+        <div class="field full"><label for="gcRecipientEmail">Their email <em>Optional. Leave blank to print or text it yourself.</em></label><input type="email" id="gcRecipientEmail" /></div>
+        <div class="field full"><label for="gcMessage">Note <em>Optional</em></label><input type="text" id="gcMessage" placeholder="Happy birthday, Dad" /></div>
+      </div>
+      <button type="submit" id="issueGiftBtn" class="btn btn-sun btn-wide">Create certificate</button>
+    </form>
+    <div id="giftIssuedView" hidden>
+      <div class="cert" id="giftCertCard">
+        <img src="/static/brand/logo-small.svg" width="1160" height="424" alt="" loading="lazy" />
+        <strong id="gcCertAmount">$249</strong>
+        <p id="gcCertToFrom"></p>
+        <p id="gcCertMsg" class="cert-msg"></p>
+        <p class="cert-code"><span>Enter this code when you confirm a booking</span><b id="gcCertCode">GH-GIFT-XXXX</b></p>
+      </div>
+      <div class="done-actions">
+        <button type="button" id="copyGiftCodeBtn" class="btn btn-sun">Copy code</button>
+        <button type="button" id="applyGiftNowBtn" class="btn btn-line">Use it now</button>
+        <button type="button" id="createAnotherGiftBtn" class="btn btn-line">Make another</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="sheet" id="waitlistModal" aria-labelledby="waitTitle">
+    <div class="sheet-head"><h3 id="waitTitle">Join the waitlist</h3><button type="button" class="sheet-close" data-close aria-label="Close"></button></div>
+    <p class="quiet">If a weekend window opens up, we&rsquo;ll text you before it goes public.</p>
+    <div id="waitlistNotice" class="notice" role="status" hidden></div>
+    <form id="waitlistForm">
+      <div class="form-grid">
+        <div class="field"><label for="wlName">Full name</label><input type="text" id="wlName" autocomplete="name" required /></div>
+        <div class="field"><label for="wlPhone">Mobile phone</label><input type="tel" id="wlPhone" placeholder="(248) 555-0144" autocomplete="tel" required /></div>
+        <div class="field"><label for="wlWeekend">Preferred weekend</label><input type="text" id="wlWeekend" placeholder="This Saturday morning" /></div>
+        <div class="field"><label for="wlVehicle">Vehicle</label><input type="text" id="wlVehicle" placeholder="2023 Ford F-150" /></div>
+      </div>
+      <button type="submit" class="btn btn-sun btn-wide">Join the waitlist</button>
+    </form>
+  </dialog>
+
+  <dialog class="sheet" id="clubModal" aria-labelledby="clubTitle">
+    <div class="sheet-head"><h3 id="clubTitle">Harbor Club and fleet</h3><button type="button" class="sheet-close" data-close aria-label="Close"></button></div>
+    <p class="quiet">Tell Hudson about your vehicles and you&rsquo;ll get a text back with a schedule. Nothing is charged now.</p>
+    <div id="clubNotice" class="notice" role="status" hidden></div>
+    <form id="clubForm">
+      <div class="form-grid">
+        <div class="field full"><label for="clPlan">Plan</label>
+          <select id="clPlan">
+            <option value="monthly_club">Monthly maintenance ($99 a month)</option>
+            <option value="quarterly_club">Quarterly Michigan plan ($199 a quarter)</option>
+            <option value="commercial_fleet">Work trucks and fleets (3 or more vehicles)</option>
+          </select>
+        </div>
+        <div class="field"><label for="clName">Full name</label><input type="text" id="clName" autocomplete="name" required /></div>
+        <div class="field"><label for="clPhone">Mobile phone</label><input type="tel" id="clPhone" placeholder="(248) 555-0199" autocomplete="tel" required /></div>
+        <div class="field"><label for="clCount">Number of vehicles</label><input type="number" id="clCount" value="1" min="1" max="50" /></div>
+        <div class="field"><label for="clCity">City</label><input type="text" id="clCity" value="Milford" /></div>
+        <div class="field full"><label for="clBiz">Business name <em>Optional</em></label><input type="text" id="clBiz" /></div>
+        <div class="field full"><label for="clNotes">Vehicles or notes <em>Optional</em></label><input type="text" id="clNotes" placeholder="2 F-250s and a Tahoe" /></div>
+      </div>
+      <button type="submit" class="btn btn-sun btn-wide">Send request</button>
+    </form>
+  </dialog>
+  </template>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,1176 +781,5 @@
     "sameAs": ["https://www.instagram.com/glossharborco/"]
   }
   </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c2338'/%3E%3Cpath d='M10 34C20 23 34 20 48 23.5C52 24.5 55 27 57 29.5' stroke='%23b8ddeb' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3Cpath d='M12 44C21 40 30 40 39 44C46 47 52 46 56 42' stroke='%233a8fb7' stroke-width='4.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css" />
-</head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" class="brand">
-        <div class="brand-emblem">
-          <img src="/static/ig/gh-real-logo.png" alt="Gloss Harbor Detail Co. logo" />
-        </div>
-        <div>
-          <div class="brand-title" id="brandName">Gloss Harbor Detail Co.</div>
-          <div class="brand-sub">Cleaner Rides &middot; Better Views</div>
-        </div>
-      </a>
-
-      <nav class="nav-center" aria-label="Primary">
-        <a href="#services">Packages</a>
-        <a href="#gallery">Results</a>
-        <a href="#club">Harbor Club</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" id="openManageBtn" class="nav-link-clean">Manage Booking</button>
-        <a href="tel:+12485208838" class="phone-pill" id="headerPhone" aria-label="Call Gloss Harbor Detail Co.">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          <span>(248) 520-8838</span>
-        </a>
-        <a href="#bookingTop" class="btn btn-primary header-cta">Book Now</a>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-eyebrow"><span class="hero-dot"></span>Mobile Auto Detailing &bull; Milford, MI &amp; Oakland County</div>
-          <h1>Showroom Detailing.<br /><span>In Your Driveway.</span></h1>
-          <p>
-            Scratch-free hand washing and deep interior detailing delivered right to your home every Saturday and Sunday across Milford, Highland, Commerce, Wixom &amp; Brighton.
-          </p>
-          <div class="hero-cta-group">
-            <a href="#bookingTop" class="btn btn-primary">Book Your Weekend Detail &rarr;</a>
-            <a href="#services" class="hero-text-link">See Packages &amp; Prices &darr;</a>
-          </div>
-          <a href="#bookingTop" class="live-slot-line hidden" id="liveSlotBanner">
-            <span class="live-dot-clean"></span>
-            <span id="liveSlotText">Checking live weekend availability...</span>
-          </a>
-          <div class="hero-meta-strip">
-            <span class="hero-meta-item">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-              100% Swirl-Free Hand Wash
-            </span>
-            <span class="hero-meta-item">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-              Packages From $129
-            </span>
-            <span class="hero-meta-item">
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-              $25 Holds Your Spot &bull; Pay Rest After
-            </span>
-          </div>
-        </div>
-
-        <a href="https://www.instagram.com/glossharborco/reel/DdTr-nDJDq8/" target="_blank" rel="noopener" class="hero-reel-showcase">
-          <div class="hero-reel-frame">
-            <img src="/static/ig/full-raptor.jpg" alt="Real 2020 Ford Raptor mobile car detail by Gloss Harbor Detail Co." />
-          </div>
-          <div class="hero-reel-bar">
-            <div>
-              <strong>@glossharborco &bull; Real Reel</strong>
-              <span>2020 Ford Raptor Snow-Foam</span>
-            </div>
-            <span class="badge badge-blue">&#9654; Watch</span>
-          </div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SIGNATURE PACKAGES SHOWCASE -->
-  <section class="showcase-section" id="services">
-    <div class="container">
-      <div class="section-head" style="margin-bottom:24px;">
-        <div>
-          <div class="eyebrow">Transparent Pricing</div>
-          <h2>Pick Your Package. Know Your Price.</h2>
-        </div>
-        <p>Choose your vehicle size below for instant, upfront pricing with zero surprise fees.</p>
-      </div>
-
-      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:28px;">
-        <div class="size-switcher" id="showcaseSizeSwitcher" role="tablist" aria-label="Vehicle size pricing toggle" style="margin-bottom:0;">
-          <button type="button" class="size-switch-btn" data-size="sedan">Coupe / Sedan (+$0)</button>
-          <button type="button" class="size-switch-btn active" data-size="suv">Midsize SUV (+$25)</button>
-          <button type="button" class="size-switch-btn" data-size="truck">Truck / 3-Row (+$50)</button>
-        </div>
-        <div class="utility-link-row">
-          <button type="button" id="toggleMatcherBtn" class="utility-link">Help Me Choose &darr;</button>
-          <span class="utility-sep">&middot;</span>
-          <button type="button" id="openChecklistBtn" class="utility-link">18-Point Checklist</button>
-          <span class="utility-sep">&middot;</span>
-          <button type="button" id="openGiftCardBtn" class="utility-link">Gift a Detail</button>
-        </div>
-      </div>
-
-      <div class="matcher-panel hidden" id="matcherPanel">
-        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-          <div>
-            <div style="font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--harbor-bright);">10-Second Package Recommender</div>
-            <h3 style="margin:4px 0 0; font-size:18px; color:var(--white);">What does your vehicle need most right now?</h3>
-          </div>
-          <span style="font-size:12px; color:var(--muted);">Pricing adjusts automatically to your selected vehicle size</span>
-        </div>
-        <div class="matcher-options" id="matcherGoalGrid">
-          <button type="button" class="matcher-choice active" data-goal="full">
-            <strong>Full Inside &amp; Out Reset</strong>
-            <span>Daily driver needing a complete cabin + glossy driveway wash.</span>
-          </button>
-          <button type="button" class="matcher-choice" data-goal="salt">
-            <strong>Michigan Salt &amp; Deep Stains</strong>
-            <span>Heavy winter road salt, muddy mats, or tough seat/carpet stains.</span>
-          </button>
-          <button type="button" class="matcher-choice" data-goal="cabin">
-            <strong>Cabin &amp; Pet Hair Focus</strong>
-            <span>Exterior looks fine &mdash; just want a spotless, sanitized interior.</span>
-          </button>
-          <button type="button" class="matcher-choice" data-goal="gloss">
-            <strong>Mirror Paint &amp; Wheels</strong>
-            <span>Snow-foam decon, wheel barrels, satin tires &amp; lasting gloss wax.</span>
-          </button>
-        </div>
-        <div class="matcher-result-bar">
-          <div>
-            <div style="font-size:11.5px; color:var(--harbor-bright); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">Recommended For You</div>
-            <div id="matcherRecTitle" style="font-size:17px; font-weight:800; color:var(--white); margin-top:2px;">Full Harbor Detail &mdash; $274 est.</div>
-            <div id="matcherRecNote" style="font-size:12.5px; color:var(--muted);">Complete interior &amp; exterior transformation right in your driveway.</div>
-          </div>
-          <button type="button" id="applyMatcherBtn" class="btn btn-primary btn-sm">Apply Match &amp; Pick Slot &rarr;</button>
-        </div>
-      </div>
-
-      <div class="showcase-pkg-grid" id="showcasePkgGrid">
-        <div class="showcase-pkg-card">
-          <div>
-            <div class="option-title">Exterior Detail</div>
-            <div class="pkg-time-meta">~1.5 hrs &bull; Hand Wash &amp; Wax</div>
-            <div class="showcase-price" data-pkg-price="exterior">$154</div>
-            <p class="option-desc">Scratch-free hand wash, bug &amp; tar removal, clean wheels &amp; 3-month gloss wax.</p>
-            <ul class="pkg-bullets">
-              <li>Thick snow-foam wash &amp; plush hand dry</li>
-              <li>Clean wheels, tires &amp; satin tire shine</li>
-              <li>Hand-applied gloss wax protection</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" style="margin-top:22px; width:100%;" data-pick-pkg="exterior">Select &amp; Book &rarr;</button>
-        </div>
-
-        <div class="showcase-pkg-card">
-          <div>
-            <div class="option-title">Interior Refresh</div>
-            <div class="pkg-time-meta">~2 hrs &bull; Deep Cabin Reset</div>
-            <div class="showcase-price" data-pkg-price="interior">$174</div>
-            <p class="option-desc">Deep vacuum, floor mat scrub, steam-cleaned vents &amp; non-greasy cabin finish.</p>
-            <ul class="pkg-bullets">
-              <li>Deep vacuum &amp; air blowout of tight seams</li>
-              <li>Steam-cleaned mats, vents &amp; cupholders</li>
-              <li>Matte UV leather, dash &amp; glass finish</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" style="margin-top:22px; width:100%;" data-pick-pkg="interior">Select &amp; Book &rarr;</button>
-        </div>
-
-        <div class="showcase-pkg-card featured">
-          <div>
-            <span class="tag-ribbon">Most Popular &bull; Save $29</span>
-            <div class="option-title">Full Harbor Detail</div>
-            <div class="pkg-time-meta">~3 hrs &bull; Complete Inside &amp; Out</div>
-            <div class="showcase-price" data-pkg-price="full_harbor">$274</div>
-            <p class="option-desc">Complete inside-and-out reset for daily drivers, family SUVs &amp; pickup trucks.</p>
-            <ul class="pkg-bullets">
-              <li>Full Exterior Detail + Interior Refresh</li>
-              <li>Door jambs, trim &amp; crystal-clear glass</li>
-              <li>Everything done right in your driveway</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" style="margin-top:22px; width:100%;" data-pick-pkg="full_harbor">Select &amp; Book &rarr;</button>
-        </div>
-
-        <div class="showcase-pkg-card">
-          <div>
-            <span class="tag-ribbon signature">Flagship &bull; $95 Add-Ons Incl.</span>
-            <div class="option-title">The Harbor Signature</div>
-            <div class="pkg-time-meta">~4 hrs &bull; Salt, Clay &amp; Sealant</div>
-            <div class="showcase-price" data-pkg-price="harbor_signature">$374</div>
-            <p class="option-desc">Our deepest clean: Full Detail plus clay bar smoothing &amp; heavy salt/stain extraction.</p>
-            <ul class="pkg-bullets">
-              <li>Everything in Full Harbor Detail</li>
-              <li>Clay Bar &amp; Heavy Salt Removal included</li>
-              <li>Long-lasting hydrophobic mirror sealant</li>
-            </ul>
-          </div>
-          <button type="button" class="btn btn-secondary btn-sm" style="margin-top:22px; width:100%;" data-pick-pkg="harbor_signature">Select &amp; Book &rarr;</button>
-        </div>
-      </div>
-
-      <div class="addon-strip-wrap reveal" id="showcaseAddonStrip">
-        <div class="addon-strip-head">
-          <span style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--ice);">Optional Add-On Upgrades</span>
-          <span style="font-size:12px; color:var(--muted);">Tap to add directly to your live estimate &bull; Clay Bar &amp; Salt Removal included free in Harbor Signature</span>
-        </div>
-        <div class="addon-pill-row" id="showcaseAddonPills"></div>
-      </div>
-
-      <div class="craft-grid reveal">
-        <div class="craft-card">
-          <div class="craft-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8ddeb" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-          </div>
-          <h3>Paint-Safe Chemistry</h3>
-          <p>pH-neutral foams, plush microfiber wash mitts, and zero harsh automatic brushes.</p>
-        </div>
-        <div class="craft-card">
-          <div class="craft-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8ddeb" stroke-width="2"><path d="M3 12l2-5h14l2 5M5 12v6h2v-2h10v2h2v-6"/></svg>
-          </div>
-          <h3>100% Mobile Convenience</h3>
-          <p>We pull straight up to your Milford-area driveway while you enjoy your weekend at home.</p>
-        </div>
-        <div class="craft-card">
-          <div class="craft-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8ddeb" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <h3>Michigan Salt &amp; UV Defense</h3>
-          <p>Deep winter salt extraction, matte OEM leather conditioning, and slick hydrophobic sealants.</p>
-        </div>
-        <div class="craft-card">
-          <div class="craft-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b8ddeb" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-          </div>
-          <h3>Owner-Inspected Finish</h3>
-          <p>Every seam, jamb, wheel barrel, and window is inspected before we hand back your keys.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REAL @GLOSSHARBORCO INSTAGRAM VIDEOS & PHOTOS GALLERY -->
-  <section class="showcase-section" id="gallery">
-    <div class="container">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">100% Real Work &bull; Direct From @glossharborco</div>
-          <h2>Watch Our Real Milford Details on Instagram.</h2>
-        </div>
-        <p>Every video and photo below is a real vehicle detailed by Gloss Harbor Detail Co. right here in Milford &mdash; zero stock images.</p>
-      </div>
-
-      <!-- Real Milford Reels Live From @glossharborco Instagram -->
-      <div class="ig-reels-head reveal" style="margin-top:0; margin-bottom:20px;">
-        <div>
-          <div class="eyebrow" style="font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--harbor-bright); margin-bottom:6px;">Real Instagram Reels &bull; Tap To Watch</div>
-          <h3 style="margin:0; font-size:24px; font-weight:800; color:var(--white); letter-spacing:-0.02em;">Recent Video Reels on @glossharborco</h3>
-        </div>
-        <a href="https://www.instagram.com/glossharborco/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-          Follow @glossharborco &nearr;
-        </a>
-      </div>
-
-      <div class="ig-reels-grid reveal" style="margin-bottom:36px;">
-        <a href="https://www.instagram.com/glossharborco/reel/DdTr-nDJDq8/" target="_blank" rel="noopener" class="ig-reel-card" style="aspect-ratio:488/628; background:#040c14;">
-          <img src="/static/ig/full-raptor.jpg" alt="Real 2020 Ford Raptor snow-foam full detail by Gloss Harbor Detail Co." style="object-fit:contain;" />
-          <div class="ig-reel-overlay" style="background:linear-gradient(180deg, transparent 58%, rgba(6,17,28,0.92) 100%); justify-content:flex-end;">
-            <div class="ig-reel-meta" style="display:flex; justify-content:space-between; align-items:flex-end; gap:8px;">
-              <div>
-                <strong>2020 Ford Raptor</strong>
-                <span>Full Detail &bull; Snow-Foam</span>
-              </div>
-              <span class="ig-play-pill" style="margin:0;">&#9654; Reel</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="https://www.instagram.com/glossharborco/reel/Dc97gNApllN/" target="_blank" rel="noopener" class="ig-reel-card" style="aspect-ratio:488/628; background:#040c14;">
-          <img src="/static/ig/full-crosstrek.jpg" alt="Real 2024 Subaru Crosstrek full detail by Gloss Harbor Detail Co." style="object-fit:contain;" />
-          <div class="ig-reel-overlay" style="background:linear-gradient(180deg, transparent 58%, rgba(6,17,28,0.92) 100%); justify-content:flex-end;">
-            <div class="ig-reel-meta" style="display:flex; justify-content:space-between; align-items:flex-end; gap:8px;">
-              <div>
-                <strong>2024 Subaru Crosstrek</strong>
-                <span>Full Harbor Detail</span>
-              </div>
-              <span class="ig-play-pill" style="margin:0;">&#9654; Reel</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="https://www.instagram.com/glossharborco/reel/DeX7zUXpleU/" target="_blank" rel="noopener" class="ig-reel-card" style="aspect-ratio:488/628; background:#040c14;">
-          <img src="/static/ig/full-sierra.jpg" alt="Real 2024 GMC Sierra 1500 AT4 interior detail by Gloss Harbor Detail Co." style="object-fit:contain;" />
-          <div class="ig-reel-overlay" style="background:linear-gradient(180deg, transparent 58%, rgba(6,17,28,0.92) 100%); justify-content:flex-end;">
-            <div class="ig-reel-meta" style="display:flex; justify-content:space-between; align-items:flex-end; gap:8px;">
-              <div>
-                <strong>2024 GMC Sierra AT4</strong>
-                <span>Deep Interior Reset</span>
-              </div>
-              <span class="ig-play-pill" style="margin:0;">&#9654; Reel</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="https://www.instagram.com/glossharborco/reel/DdBhDcKJadL/" target="_blank" rel="noopener" class="ig-reel-card" style="aspect-ratio:488/628; background:#040c14;">
-          <img src="/static/ig/full-escape.jpg" alt="Real 2020 Ford Escape interior detail by Gloss Harbor Detail Co." style="object-fit:contain;" />
-          <div class="ig-reel-overlay" style="background:linear-gradient(180deg, transparent 58%, rgba(6,17,28,0.92) 100%); justify-content:flex-end;">
-            <div class="ig-reel-meta" style="display:flex; justify-content:space-between; align-items:flex-end; gap:8px;">
-              <div>
-                <strong>2020 Ford Escape</strong>
-                <span>Interior Refresh</span>
-              </div>
-              <span class="ig-play-pill" style="margin:0;">&#9654; Reel</span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="gallery-feature reveal">
-        <!-- Real @glossharborco Subaru Crosstrek Full Bumper-to-Bumper Before & After Slider -->
-        <div class="ba-card">
-          <div class="ba-toolbar">
-            <div class="ba-tabs">
-              <span class="ba-tab-btn active" style="cursor:default;">Real @glossharborco Transformation &bull; Full Bumper-to-Bumper Subaru Crosstrek</span>
-            </div>
-          </div>
-          <div class="ba-stage" id="baStage">
-            <img id="baBeforeImg" src="/static/ig/real-crosstrek-before.jpg" alt="Real Subaru Crosstrek before mobile car detailing by Gloss Harbor" />
-            <div class="ba-after-clip" id="baAfterClip">
-              <img id="baAfterImg" src="/static/ig/real-crosstrek-after.jpg" alt="Real Subaru Crosstrek after mobile car detailing by Gloss Harbor" />
-            </div>
-            <div class="ba-divider" id="baDivider"></div>
-            <div class="ba-handle" id="baHandle" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg>
-            </div>
-            <span class="ba-pill before">Before</span>
-            <span class="ba-pill after">After</span>
-            <input type="range" min="5" max="95" value="50" id="baRange" class="ba-range-input" aria-label="Drag to compare before and after detailing" />
-          </div>
-          <div class="gallery-caption">
-            <h3 id="baCaptionTitle">Real Subaru Crosstrek Before &amp; After &mdash; Slide to Compare</h3>
-            <p id="baCaptionDesc">Authentic bumper-to-bumper transformation from our @glossharborco Instagram feed. Slide left or right to compare.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <main class="booking-section" id="bookingTop">
-    <div class="container">
-      <div class="section-head" style="margin-bottom:28px;">
-        <div>
-          <div class="eyebrow">Instant Online Scheduling</div>
-          <h2>Reserve Your Saturday or Sunday Window.</h2>
-        </div>
-        <p>Live weekend availability, automatic confirmations, and instant SMS arrival updates.</p>
-      </div>
-      <div class="booking-layout">
-      <!-- LEFT: Focused 4-Step Wizard -->
-      <div class="card">
-        <div class="stepper" id="stepperBar">
-          <button type="button" class="step-pill active" data-step="1"><span class="step-num">1</span><span>Day &amp; Time</span></button>
-          <button type="button" class="step-pill" data-step="2"><span class="step-num">2</span><span>Vehicle &amp; Pkg</span></button>
-          <button type="button" class="step-pill" data-step="3"><span class="step-num">3</span><span>Address</span></button>
-          <button type="button" class="step-pill" data-step="4"><span class="step-num">4</span><span>Confirm</span></button>
-        </div>
-
-        <div class="mobile-wizard-status" id="mobileWizardStatus">
-          <span id="mobWizSlot">Select a weekend slot</span>
-          <strong id="mobWizTotal">$274</strong>
-        </div>
-
-        <div id="globalAlert" class="notice notice-red hidden" style="margin-bottom:18px;"></div>
-
-        <!-- STEP 1 -->
-        <div class="wizard-step" id="step1">
-          <h2 class="section-title">Choose Your Weekend Slot</h2>
-          <p class="section-sub">We detail exclusively on Saturdays and Sundays. Select a date below to see open arrival windows.</p>
-
-          <div id="weekendPairs" class="weekend-pairs">
-            <div style="color:var(--muted);">Loading open weekend dates...</div>
-          </div>
-
-          <div style="margin-bottom:20px;">
-            <button type="button" id="toggleMoreWeekends" class="btn btn-secondary btn-sm hidden">Show Later Weekends</button>
-          </div>
-
-          <div id="slotPickerWrap" class="hidden">
-            <span class="sub-label">Arrival Windows &mdash; <span id="selectedDayLabel" style="color:#fff;"></span></span>
-            <div id="slotsGrid" class="slots-grid"></div>
-          </div>
-
-          <div class="step-nav">
-            <span style="font-size:12.5px; color:var(--muted);">Earliest open window pre-selected &bull; Tap any slot to switch</span>
-            <button type="button" class="btn btn-primary" id="toStep2Btn">Next: Vehicle &amp; Package &rarr;</button>
-          </div>
-
-          <div class="waitlist-banner">
-            <span><strong style="color:var(--ice);">Preferred weekend full?</strong> Join our Priority Cancellation Waitlist for first dibs by text.</span>
-            <button type="button" id="openWaitlistBtn" class="btn btn-secondary btn-sm">Join Waitlist</button>
-          </div>
-        </div>
-
-        <!-- STEP 2 -->
-        <div class="wizard-step hidden" id="step2">
-          <h2 class="section-title">Your Vehicle &amp; Package</h2>
-          <p class="section-sub">Type your vehicle below &mdash; we&rsquo;ll auto-match the size and show exact pricing immediately.</p>
-
-          <div class="form-grid" style="margin-bottom:18px;">
-            <div class="form-group">
-              <label for="vehicleInfo">Vehicle Year, Make &amp; Model *</label>
-              <input type="text" id="vehicleInfo" placeholder="e.g., 2024 GMC Sierra 1500 AT4" />
-            </div>
-            <div class="form-group">
-              <label for="conditionNotes">Anything specific to focus on? (Optional)</label>
-              <input type="text" id="conditionNotes" placeholder="e.g., Winter salt on floor mats, pet hair" />
-            </div>
-          </div>
-
-          <span class="sub-label">1. Vehicle Size</span>
-          <div id="sizeGrid" class="size-grid"></div>
-
-          <span class="sub-label">2. Gloss Harbor Package</span>
-          <div id="packageGrid" class="package-grid"></div>
-
-          <span class="sub-label">3. Optional Add-Ons</span>
-          <div id="addonGrid" class="addon-grid"></div>
-
-          <details class="optional-drawer">
-            <summary>+ Optional: Upload Vehicle Photos (up to 5)</summary>
-            <div style="margin-top:12px;">
-              <div class="upload-box" id="uploadDropzone">
-                <input type="file" id="photoInput" accept="image/*" multiple class="hidden" />
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="1.8" style="margin-bottom:5px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                <div style="font-weight:600; font-size:13.5px; color:var(--ice);">Tap to upload or drag vehicle photos here</div>
-                <div style="font-size:12px; color:var(--muted); margin-top:3px;">JPG, PNG, or WebP &bull; Automatically optimized</div>
-              </div>
-              <div id="uploadStatus" style="font-size:12.5px; color:var(--muted); margin-top:6px;"></div>
-              <div id="photoPreviews" class="photo-previews"></div>
-            </div>
-          </details>
-
-          <!-- 2-Vehicle Same-Driveway Bundle -->
-          <div class="bundle-box">
-            <label class="bundle-toggle-row">
-              <div style="display:flex; align-items:center; gap:10px;">
-                <input type="checkbox" id="addSecondVehicleCheck" style="width:18px; height:18px; accent-color:#34d399;" />
-                <div>
-                  <strong style="color:var(--white); font-size:14px;">Add a 2nd Vehicle in the Same Driveway</strong>
-                  <div style="font-size:12px; color:var(--muted);">Book both household vehicles back-to-back &amp; save automatically</div>
-                </div>
-              </div>
-              <span class="badge badge-green">Save $25 Bundle</span>
-            </label>
-            <div id="secondVehicleFields" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid rgba(52,211,153,0.22);">
-              <div class="form-grid">
-                <div class="form-group full">
-                  <label for="secondVehicleInfo">2nd Vehicle Year, Make &amp; Model *</label>
-                  <input type="text" id="secondVehicleInfo" placeholder="e.g., 2023 Subaru Crosstrek" />
-                </div>
-                <div class="form-group">
-                  <label for="secondVehicleSize">2nd Vehicle Size</label>
-                  <select id="secondVehicleSize">
-                    <option value="sedan">Coupe / Sedan (+$0)</option>
-                    <option value="suv" selected>Midsize SUV / Crossover (+$25)</option>
-                    <option value="truck">Full-Size Truck / 3-Row SUV (+$50)</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="secondPackageId">2nd Vehicle Package</label>
-                  <select id="secondPackageId">
-                    <option value="exterior">Exterior Detail ($129+)</option>
-                    <option value="interior">Interior Refresh ($149+)</option>
-                    <option value="full_harbor" selected>Full Harbor Detail ($249+)</option>
-                    <option value="harbor_signature">The Harbor Signature ($349+)</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="step-nav">
-            <button type="button" class="btn btn-secondary" id="backToStep1Btn">&larr; Back</button>
-            <button type="button" class="btn btn-primary" id="toStep3Btn">Next: Driveway Address &rarr;</button>
-          </div>
-        </div>
-
-        <!-- STEP 3 -->
-        <div class="wizard-step hidden" id="step3">
-          <h2 class="section-title">Driveway Address &amp; Contact</h2>
-          <p class="section-sub">Tell us where to meet you and where to send your arrival text updates.</p>
-
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="customerName">Full Name *</label>
-              <input type="text" id="customerName" placeholder="Jordan Smith" autocomplete="name" />
-            </div>
-            <div class="form-group">
-              <label for="customerPhone">Mobile Phone *</label>
-              <input type="tel" id="customerPhone" placeholder="(248) 555-1234" autocomplete="tel" />
-            </div>
-            <div class="form-group full">
-              <label for="customerEmail">Email Address *</label>
-              <input type="email" id="customerEmail" placeholder="jordan@example.com" autocomplete="email" />
-            </div>
-            <div class="form-group full">
-              <label for="addressStreet">Street Address *</label>
-              <input type="text" id="addressStreet" placeholder="412 N Main St" autocomplete="street-address" />
-            </div>
-            <div class="form-group">
-              <label for="addressZip">ZIP Code *</label>
-              <input type="text" id="addressZip" placeholder="48381" maxlength="10" inputmode="numeric" autocomplete="postal-code" />
-            </div>
-            <div class="form-group">
-              <label for="addressCity">City *</label>
-              <input type="text" id="addressCity" placeholder="Milford" autocomplete="address-level2" />
-            </div>
-            <div class="form-group full" style="margin-bottom:4px;">
-              <div id="zipFeedback" class="notice hidden" style="margin-top:0;"></div>
-            </div>
-            <div class="form-group full">
-              <label for="accessNotes">Driveway / Parking Notes (Optional)</label>
-              <input type="text" id="accessNotes" placeholder="e.g., Main driveway open, outdoor spigot available if needed" />
-            </div>
-          </div>
-
-          <label style="display:flex; align-items:center; gap:10px; margin-top:14px; font-weight:500; cursor:pointer; color:var(--text-soft);">
-            <input type="checkbox" id="smsOptIn" checked style="width:17px; height:17px; accent-color:#3a8fb7;" />
-            <span>Send automatic SMS confirmation, 24-hour reminder, and &ldquo;On My Way&rdquo; arrival text</span>
-          </label>
-
-          <div class="step-nav">
-            <button type="button" class="btn btn-secondary" id="backToStep2Btn">&larr; Back</button>
-            <button type="button" class="btn btn-primary" id="toStep4Btn">Review Appointment &rarr;</button>
-          </div>
-        </div>
-
-        <!-- STEP 4 -->
-        <div class="wizard-step hidden" id="step4">
-          <h2 class="section-title">Confirm &amp; Lock Your Slot</h2>
-          <p class="section-sub">Review your weekend appointment details below before reserving your window.</p>
-
-          <div class="summary-box" id="bookingSummary"></div>
-
-          <div class="summary-box" style="padding:14px 18px;">
-            <label for="promoInput" style="display:block; margin-bottom:8px; color:var(--ice);">Promo, Referral, or Gift Card Code (Optional)</label>
-            <div class="promo-row">
-              <input type="text" id="promoInput" placeholder="e.g., WELCOME15, IG15, or GH-GIFT-..." style="padding:10px 13px; font-size:13.5px;" />
-              <button type="button" id="applyPromoBtn" class="btn btn-secondary btn-sm" style="padding:10px 18px; flex-shrink:0;">Apply Code</button>
-              <button type="button" id="removePromoBtn" class="btn btn-danger btn-sm hidden" style="padding:10px 14px; flex-shrink:0;">Remove</button>
-            </div>
-            <div id="promoFeedback" style="font-size:12.5px; margin-top:8px;" class="hidden"></div>
-          </div>
-
-          <div id="depositBox" class="summary-box" style="border-color:rgba(58,143,183,0.45); background:var(--harbor-soft);">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
-              <strong style="font-size:15px; color:var(--white);">Refundable Slot Deposit</strong>
-              <span id="depositAmountBadge" class="badge badge-blue" style="font-size:11.5px;">$25 Due Today</span>
-            </div>
-            <p style="margin:0 0 12px; font-size:13px; color:var(--text-soft);" id="depositExplain"></p>
-            <div id="demoDepositWrap" class="hidden">
-              <div class="notice notice-blue" style="margin-bottom:10px;">
-                <strong>Reserve Now &bull; Pay After Inspection:</strong> $0 is charged online right now. Your $25 reservation hold is credited toward your total once you inspect your finished vehicle.
-              </div>
-              <label style="display:flex; align-items:center; gap:10px; font-weight:600; cursor:pointer; color:#fff;">
-                <input type="checkbox" id="demoDepositCheck" checked style="width:17px; height:17px; accent-color:#3a8fb7;" />
-                <span>Confirm my weekend reservation &amp; automatic SMS reminders</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="step-nav">
-            <button type="button" class="btn btn-secondary" id="backToStep3Btn">&larr; Back</button>
-            <button type="button" class="btn btn-primary" id="confirmBookingBtn">Reserve My Weekend Slot &rarr;</button>
-          </div>
-        </div>
-
-        <!-- CONFIRMED -->
-        <div class="wizard-step hidden" id="stepConfirmed">
-          <div style="text-align:center; padding:8px 0 22px;">
-            <div style="width:58px; height:58px; border-radius:999px; background:var(--green-soft); border:1.5px solid var(--green); display:inline-grid; place-items:center; margin-bottom:14px;">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-            </div>
-            <h2 class="section-title" style="font-size:26px;">Your Weekend Detail Is Confirmed</h2>
-            <p class="section-sub" style="margin-bottom:0;">
-              Confirmation email &amp; SMS have been triggered automatically, and we will text you before arrival.
-            </p>
-          </div>
-
-          <div class="summary-box" id="confirmedDetails"></div>
-
-          <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:20px;">
-            <a id="downloadIcsBtn" href="#" class="btn btn-primary">Add to Calendar (.ics)</a>
-            <a id="viewReceiptBtn" href="#" target="_blank" rel="noopener" class="btn btn-secondary">View / Print Receipt</a>
-            <button type="button" class="btn btn-secondary" id="copyRefBtn">Copy Reference Code</button>
-            <button type="button" class="btn btn-secondary" id="bookAnotherBtn">Book Another Vehicle</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- RIGHT: Live Sticky Luxury Booking Summary -->
-      <aside class="summary-rail" id="summaryRail" aria-label="Live Booking Summary">
-        <div class="rail-eyebrow">Live Appointment Summary</div>
-        <h3 class="rail-title">Your Mobile Detail</h3>
-
-        <div class="rail-row">
-          <span>Weekend Date</span>
-          <strong id="railDate">Select a date</strong>
-        </div>
-        <div class="rail-row">
-          <span>Arrival Window</span>
-          <strong id="railSlot">Choose window</strong>
-        </div>
-        <div class="rail-row">
-          <span>Vehicle Size</span>
-          <strong id="railSize">Midsize SUV (+$25)</strong>
-        </div>
-        <div class="rail-row">
-          <span>Package</span>
-          <strong id="railPkg">Full Harbor Detail</strong>
-        </div>
-        <div class="rail-row">
-          <span>Add-Ons</span>
-          <strong id="railAddons">None</strong>
-        </div>
-        <div class="rail-row hidden" id="railSecondRow">
-          <span>2nd Vehicle (-$25)</span>
-          <strong id="railSecondVal" style="color:var(--green);">—</strong>
-        </div>
-
-        <div class="rail-total-box">
-          <div class="rail-total-line">
-            <span style="font-size:13px; color:var(--muted);">Estimated Total</span>
-            <span class="summary-big-price" id="railTotal">$274</span>
-          </div>
-          <div class="rail-total-line hidden" id="railPromoRow" style="font-size:12.5px; color:var(--green);">
-            <span id="railPromoLabel">Promo Credit</span>
-            <strong id="railPromoVal">-$15</strong>
-          </div>
-          <div class="rail-total-line" id="railDepositRow" style="font-size:12.5px; color:var(--green);">
-            <span>Deposit Credited Today</span>
-            <strong id="railDeposit">-$25</strong>
-          </div>
-          <div class="rail-total-line" id="railBalanceRow" style="font-size:13px; color:var(--ice); margin-top:4px;">
-            <span>Est. Due On Completion</span>
-            <strong id="railBalance">$249</strong>
-          </div>
-        </div>
-
-        <div class="rail-guarantee">
-          <div>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-            <span>Free reschedule up to 24 hrs prior</span>
-          </div>
-          <div>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-            <span>Pay balance only after inspection</span>
-          </div>
-          <div>
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
-            <span>No hidden fees &bull; 100% mobile</span>
-          </div>
-        </div>
-      </aside>
-    </div>
-    </div>
-  </main>
-
-  <!-- Editorial How It Works & FAQ -->
-  <section class="container editorial-section" id="how-it-works">
-    <div class="editorial-header">
-      <div class="eyebrow">The Gloss Harbor Experience</div>
-      <h2>Effortless Driveway Detailing, Start to Finish.</h2>
-    </div>
-
-    <div class="how-grid">
-      <div class="how-card">
-        <div class="how-num">01 / RESERVE</div>
-        <h3>Lock Your Weekend Window</h3>
-        <p>Pick an open Saturday or Sunday arrival slot, choose your package, and get instant SMS &amp; email confirmation.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-num">02 / ARRIVAL</div>
-        <h3>We Pull Up To Your Driveway</h3>
-        <p>Receive a 24-hour reminder and an &ldquo;On My Way&rdquo; text before we arrive with professional detailing equipment.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-num">03 / SHOWROOM FINISH</div>
-        <h3>Inspect &amp; Enjoy The Gloss</h3>
-        <p>Walk around your restored vehicle right at home. Your booking deposit is deducted directly from your final total.</p>
-      </div>
-    </div>
-
-    <!-- Why Mobile Detail vs Drive-Thru Tunnel Wash -->
-    <div class="editorial-header reveal" style="margin-bottom:8px;">
-      <div class="eyebrow">Why Gloss Harbor</div>
-      <h2>Mobile Hand Detailing vs. Drive-Thru Car Washes</h2>
-    </div>
-
-    <div class="compare-grid reveal" style="margin-bottom:56px;">
-      <div class="compare-card">
-        <h3 style="color:var(--muted);">Automatic Tunnel Car Wash</h3>
-        <ul class="compare-list">
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Recycled stiff nylon brushes drag grit across your clear coat, causing swirl marks.</span></li>
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Harsh high-alkaline soaps strip wax and fade black exterior trim.</span></li>
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Zero interior steam sanitation, salt extraction, or leather conditioning.</span></li>
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"><path d="M18 6L6 18M6 6l12 12"/></svg><span>Wait in weekend traffic lines and vacuum your own car outside.</span></li>
-        </ul>
-      </div>
-      <div class="compare-card pro">
-        <h3 style="color:var(--white);">Gloss Harbor Mobile Detail <span class="badge badge-blue">Paint-Safe</span></h3>
-        <ul class="compare-list">
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Thick pH-neutral snow-foam pre-wash + plush microfiber hand wash for zero swirl marks.</span></li>
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Hand-applied harbor gloss wax or mirror sealant that beads water for months.</span></li>
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Full cabin steam sanitation, winter salt extraction, and factory-matte UV protection.</span></li>
-          <li><svg class="icon" style="margin-top:3px;" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>100% done in your Milford-area driveway while you relax at home.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- HARBOR CLUB & LOCAL FLEET PLANS -->
-    <div class="editorial-header reveal" id="club" style="margin-bottom:16px;">
-      <div class="eyebrow">Recurring VIP Care &amp; Local Work Trucks</div>
-      <h2>The Harbor Club &amp; Milford Fleet Maintenance</h2>
-    </div>
-
-    <div class="how-grid reveal" style="margin-bottom:56px;">
-      <div class="showcase-pkg-card">
-        <div>
-          <span class="tag-ribbon">Most Popular VIP</span>
-          <div class="option-title">Monthly Maintenance Club</div>
-          <div class="showcase-price">$99<span> /mo</span></div>
-          <p class="option-desc">Keep your ride showroom-clean year-round after any initial Full Detail (Sedan rate &bull; SUVs +$15).</p>
-          <ul class="pkg-bullets">
-            <li>1 mobile maintenance wash &amp; cabin reset monthly</li>
-            <li>Priority Saturday &amp; Sunday driveway scheduling</li>
-            <li>Pause or cancel anytime &mdash; zero contracts</li>
-          </ul>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" style="margin-top:18px; width:100%;" data-open-club="monthly_club">Join Monthly Club &rarr;</button>
-      </div>
-
-      <div class="showcase-pkg-card">
-        <div>
-          <span class="tag-ribbon" style="background:rgba(255,255,255,0.06); border-color:var(--border); color:var(--muted);">Seasonal Shield</span>
-          <div class="option-title">Quarterly Michigan Plan</div>
-          <div class="showcase-price">$199<span> /qtr</span></div>
-          <p class="option-desc">Built for Michigan&rsquo;s 4 seasons &mdash; spring salt flush, summer gloss, fall sealant &amp; winter prep.</p>
-          <ul class="pkg-bullets">
-            <li>4 seasonal inside &amp; out driveway details per year</li>
-            <li>Save $200+/yr vs. 4 single bookings</li>
-            <li>Automatic seasonal reminder &amp; reserved slot</li>
-          </ul>
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:18px; width:100%;" data-open-club="quarterly_club">Request Quarterly Plan &rarr;</button>
-      </div>
-
-      <div class="showcase-pkg-card">
-        <div>
-          <span class="tag-ribbon signature">Milford Businesses</span>
-          <div class="option-title">Commercial &amp; Work Fleets</div>
-          <div class="showcase-price">Custom<span> 3+ rides</span></div>
-          <p class="option-desc">Clean work trucks, realtor SUVs &amp; service vans close more deals around Oakland County.</p>
-          <ul class="pkg-bullets">
-            <li>Volume fleet pricing for 3+ business vehicles</li>
-            <li>Weekend lot or driveway service with zero downtime</li>
-            <li>Consolidated printable PDF receipts for bookkeeping</li>
-          </ul>
-        </div>
-        <button type="button" class="btn btn-secondary btn-sm" style="margin-top:18px; width:100%;" data-open-club="commercial_fleet">Get Fleet Quote &rarr;</button>
-      </div>
-    </div>
-
-    <div class="editorial-header" id="faq" style="margin-bottom:14px;">
-      <div class="eyebrow">Common Questions</div>
-      <h2>Everything You Need to Know</h2>
-    </div>
-
-    <div class="faq-list">
-      <details class="faq-item">
-        <summary>Which towns around Milford do you service?</summary>
-        <p>We are based in Milford, MI and serve Milford, Highland, Commerce Township, Wixom, Brighton, White Lake, South Lyon, New Hudson, Novi, Hartland, and Walled Lake.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Is my booking deposit credited toward the detail?</summary>
-        <p>Yes &mdash; 100% of your booking deposit is applied straight to your final total on the day of your detail. Rescheduling is free with 24+ hours notice.</p>
-      </details>
-      <details class="faq-item">
-        <summary>What if Michigan weather rains or snows on my slot?</summary>
-        <p>If severe weather prevents outdoor detailing and no garage space is available, we will proactively reschedule you to the next open Saturday or Sunday slot at zero charge.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How should I prepare my vehicle before arrival?</summary>
-        <p>Just remove personal valuables or loose paperwork from the seats and center console. We take care of all heavy vacuuming, steam sanitation, stain extraction, and exterior gloss.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Do you need access to my water hose or electrical outlet?</summary>
-        <p>If an outdoor spigot or standard driveway outlet is available, that helps speed things up &mdash; just mention it in your driveway notes, or let us know if you don&rsquo;t have one and we&rsquo;ll plan accordingly.</p>
-      </details>
-      <details class="faq-item">
-        <summary>How long does a mobile detail take?</summary>
-        <p>Exterior Details and Interior Refreshes typically take 1.5&ndash;2.5 hours. Full Harbor Details and The Harbor Signature take about 3&ndash;4 hours depending on vehicle size and condition.</p>
-      </details>
-    </div>
-
-    <div class="zip-checker-card reveal" id="coverage">
-      <div>
-        <div class="eyebrow" style="font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--harbor-bright); margin-bottom:6px;">Mobile Coverage Check</div>
-        <h3 style="margin:0 0 6px; font-size:21px; color:var(--white);">Do We Come To Your Driveway?</h3>
-        <p style="margin:0; font-size:13.5px; color:var(--muted);">Enter your 5-digit Michigan ZIP code for instant confirmation &mdash; $0 mobile travel fee across our core Milford area.</p>
-        <div class="zip-town-pills">
-          <span class="zip-town-pill">Milford</span>
-          <span class="zip-town-pill">Highland</span>
-          <span class="zip-town-pill">Commerce</span>
-          <span class="zip-town-pill">Wixom</span>
-          <span class="zip-town-pill">Brighton</span>
-          <span class="zip-town-pill">White Lake</span>
-          <span class="zip-town-pill">South Lyon</span>
-          <span class="zip-town-pill">Novi</span>
-          <span class="zip-town-pill">Hartland</span>
-        </div>
-      </div>
-      <div>
-        <div class="zip-checker-form">
-          <input type="text" id="quickZipInput" placeholder="Enter ZIP (e.g. 48381)" maxlength="5" inputmode="numeric" />
-          <button type="button" id="quickZipBtn" class="btn btn-primary btn-sm" style="padding:12px 20px; flex-shrink:0;">Check ZIP</button>
-        </div>
-        <div id="quickZipResult" class="notice hidden" style="margin-top:10px;"></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <div class="brand" style="margin-bottom:14px;">
-            <div class="brand-emblem">
-              <img src="/static/ig/gh-real-logo.png" alt="Gloss Harbor Detail Co." />
-            </div>
-            <div>
-              <div class="brand-title" id="footerBrand">Gloss Harbor Detail Co.</div>
-              <div class="brand-sub">Cleaner Rides &middot; Better Views</div>
-            </div>
-          </div>
-          <p style="margin:0; font-size:13px; color:var(--muted); max-width:340px; line-height:1.6;">
-            Weekend mobile auto detailing based in Milford, Michigan. Showroom-grade interior and exterior restorations performed right in your driveway.
-          </p>
-        </div>
-
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <ul class="footer-links">
-            <li><a href="#services">Signature Packages</a></li>
-            <li><a href="#gallery">Real Results &amp; Reels</a></li>
-            <li><a href="#bookingTop">Book a Weekend Slot</a></li>
-            <li><button type="button" id="footerGiftBtn" style="background:none; border:none; padding:0; color:var(--ice); font:inherit; cursor:pointer;">Digital Gift Certificates</button></li>
-            <li><a href="#faq">Common Questions</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h4>Contact &amp; Social</h4>
-          <ul class="footer-links">
-            <li><a href="tel:+12485208838">(248) 520-8838</a></li>
-            <li><a href="https://www.instagram.com/glossharborco/" target="_blank" rel="noopener">Instagram &mdash; @glossharborco &nearr;</a></li>
-            <li><a href="https://www.glossharborco.com" target="_blank" rel="noopener">glossharborco.com &nearr;</a></li>
-            <li><span>Milford, Highland, Commerce, Wixom &amp; Brighton</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span>&copy; Gloss Harbor Detail Co. &bull; Milford, MI</span>
-        <div style="display:flex; gap:18px; align-items:center;">
-          <button type="button" id="footerManageBtn" style="background:none; border:none; padding:0; color:var(--ice); font:inherit; cursor:pointer; text-decoration:underline;">Manage / Reschedule Booking</button>
-          <a href="/admin" style="color:var(--muted); text-decoration:underline;">Owner Schedule Login</a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Self-Service Manage / Reschedule Booking Modal -->
-  <div class="modal-backdrop" id="manageModal">
-    <div class="dialog-box" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; color:var(--white); font-size:19px;">Manage Your Weekend Appointment</h3>
-        <button type="button" id="closeManageBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-      <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">
-        Enter your booking reference code and the email or phone number you booked with to view, reschedule, or cancel your detail.
-      </p>
-      <div id="manageAlert" class="notice hidden" style="margin-bottom:12px;"></div>
-
-      <form id="manageLookupForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="manageRefInput">Booking Reference *</label>
-            <input type="text" id="manageRefInput" placeholder="e.g., GHD-270102-A2A5" required />
-          </div>
-          <div class="form-group">
-            <label for="manageContactInput">Email or Phone Number *</label>
-            <input type="text" id="manageContactInput" placeholder="email@example.com or 248-555-..." required />
-          </div>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Find My Appointment &rarr;</button>
-      </form>
-
-      <div id="manageResultBox" class="hidden" style="margin-top:18px;">
-        <div class="summary-box" id="manageSummaryRows" style="margin-bottom:14px;"></div>
-
-        <div id="manageActionsArea">
-          <div style="border:1px solid var(--border); border-radius:14px; padding:14px; margin-bottom:12px; background:rgba(6,17,28,0.5);">
-            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ice); margin-bottom:10px;">Reschedule to Another Open Weekend Slot</div>
-            <div class="form-grid">
-              <div class="form-group" style="margin-bottom:8px;">
-                <label for="rescheduleDateSel">New Saturday / Sunday</label>
-                <select id="rescheduleDateSel"></select>
-              </div>
-              <div class="form-group" style="margin-bottom:8px;">
-                <label for="rescheduleSlotSel">New Arrival Window</label>
-                <select id="rescheduleSlotSel"></select>
-              </div>
-            </div>
-            <button type="button" id="confirmRescheduleBtn" class="btn btn-primary btn-sm" style="width:100%;">Move Appointment &rarr;</button>
-          </div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
-            <a id="manageIcsBtn" href="#" class="btn btn-secondary btn-sm">Download Calendar (.ics)</a>
-            <button type="button" id="cancelMyBookingBtn" class="btn btn-danger btn-sm">Cancel Appointment</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Mobile Sticky Quick-Book Bar -->
-  <div class="mobile-book-bar" id="mobileBookBar">
-    <div style="min-width:0;">
-      <div id="mobPkgName" style="font-size:12.5px; font-weight:700; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Full Harbor Detail</div>
-      <div id="mobPkgPrice" style="font-size:11.5px; color:var(--ice);">Est. $274 &bull; Sat &amp; Sun</div>
-    </div>
-    <a href="#bookingTop" class="btn btn-primary btn-sm" style="padding:9px 16px; flex-shrink:0;">Book Slot &rarr;</a>
-  </div>
-
-  <!-- 18-Point Process Checklist Modal -->
-  <div class="modal-backdrop" id="checklistModal">
-    <div class="dialog-box" onclick="event.stopPropagation()" style="max-width:740px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--harbor-bright);">Zero Shortcuts &bull; Owner Inspected</div>
-          <h3 style="margin:3px 0 0; color:var(--white); font-size:21px;">Our 18-Point Mobile Detailing Checklist</h3>
-        </div>
-        <button type="button" id="closeChecklistBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-      <p style="margin:0 0 16px; font-size:13px; color:var(--muted);">
-        Every Full Harbor Detail and Harbor Signature follows this exact multi-stage workflow right in your Milford driveway.
-      </p>
-      <div class="checklist-cols">
-        <div class="checklist-col">
-          <h4>Exterior Paint, Wheels &amp; Gloss (9 Steps)</h4>
-          <ul class="checklist-ul">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Pre-rinse &amp; thick pH-neutral snow-foam soak</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Wheel faces, barrels, lug nuts &amp; wheel wells scrubbed</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Two-bucket plush microfiber hand wash (zero brushes)</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Bug splatter, tar &amp; Michigan road film removal</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Door jambs, trunk seals &amp; fuel door degreased</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Plush microfiber towel dry + air-blown emblems</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Hand-applied harbor gloss wax (or ceramic mirror sealant)</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Non-sling OEM satin tire &amp; exterior trim dressing</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Signature:</strong> Full Clay Bar paint decontamination</span></li>
-          </ul>
-        </div>
-        <div class="checklist-col">
-          <h4>Interior Cabin &amp; Salt Reset (9 Steps)</h4>
-          <ul class="checklist-ul">
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Compressed-air blowout of tracks, vents &amp; tight seams</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Multi-pass deep vacuum of carpets, seats &amp; cargo bay</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>All-weather floor liners &amp; WeatherTech mats deep scrubbed</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>High-temp steam sanitation of cupholders, switches &amp; wheel</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Dash, door panels &amp; console brushed &amp; UV matte dressed</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Leather seats gently pH-cleaned &amp; conditioned (zero grease)</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Infotainment screens &amp; piano-black trim safely polished</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span>Streak-free crystal clarity on all interior glass &amp; mirrors</span></li>
-            <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#4fa7d1" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span><strong>Signature:</strong> Hot-water winter salt &amp; heavy stain extraction</span></li>
-          </ul>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:flex-end; margin-top:18px;">
-        <button type="button" id="checklistBookBtn" class="btn btn-primary btn-sm">Reserve My Weekend Detail &rarr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Digital Gift Certificate Modal -->
-  <div class="modal-backdrop" id="giftCardModal">
-    <div class="dialog-box" onclick="event.stopPropagation()" style="max-width:540px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <div>
-          <div style="font-size:11px; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--harbor-bright);">Instant Digital Delivery</div>
-          <h3 style="margin:3px 0 0; color:var(--white); font-size:20px;">Gift a Gloss Harbor Mobile Detail</h3>
-        </div>
-        <button type="button" id="closeGiftBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Perfect for birthdays, holidays, Father&rsquo;s Day &amp; anniversaries. Redeemable online anytime for any Saturday or Sunday slot.
-      </p>
-      <div id="giftError" class="notice notice-red hidden" style="margin-bottom:12px;"></div>
-
-      <form id="giftCardForm">
-        <label style="display:block; margin-bottom:4px;">Select Certificate Value</label>
-        <div style="font-size:11.5px; color:var(--muted); margin-bottom:8px;">Sedan base rates shown &mdash; add +$25 for SUVs or +$50 for Full-Size Trucks.</div>
-        <div class="gift-amount-grid" id="giftAmountGrid">
-          <button type="button" class="gift-amt-btn" data-amt="129"><strong>$129</strong><span>Exterior</span></button>
-          <button type="button" class="gift-amt-btn" data-amt="149"><strong>$149</strong><span>Interior</span></button>
-          <button type="button" class="gift-amt-btn active" data-amt="249"><strong>$249</strong><span>Full Harbor</span></button>
-          <button type="button" class="gift-amt-btn" data-amt="349"><strong>$349</strong><span>Signature</span></button>
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="gcAmount">Or Custom Amount ($50–$1,000)</label>
-            <input type="number" id="gcAmount" value="249" min="50" max="1000" required />
-          </div>
-          <div class="form-group">
-            <label for="gcRecipientName">Recipient Name *</label>
-            <input type="text" id="gcRecipientName" placeholder="Dad / Sarah / Mike" required />
-          </div>
-          <div class="form-group">
-            <label for="gcBuyerName">Your Name *</label>
-            <input type="text" id="gcBuyerName" placeholder="Your full name" required />
-          </div>
-          <div class="form-group">
-            <label for="gcBuyerEmail">Your Email (for receipt) *</label>
-            <input type="email" id="gcBuyerEmail" placeholder="you@example.com" required />
-          </div>
-          <div class="form-group full">
-            <label for="gcRecipientEmail">Recipient Email (Optional &mdash; leave blank to print/text yourself)</label>
-            <input type="email" id="gcRecipientEmail" placeholder="recipient@example.com" />
-          </div>
-          <div class="form-group full">
-            <label for="gcMessage">Personal Gift Note (Optional)</label>
-            <input type="text" id="gcMessage" placeholder="Enjoy a spotless ride right in your driveway!" />
-          </div>
-        </div>
-        <div style="font-size:11.5px; color:var(--ice); margin-bottom:10px; text-align:center;">Never expires &bull; Instant code redeemable at Step 4 &bull; Printable or textable card</div>
-        <button type="submit" id="issueGiftBtn" class="btn btn-primary" style="width:100%;">Create Digital Gift Certificate &rarr;</button>
-      </form>
-
-      <div id="giftIssuedView" class="hidden">
-        <div class="gift-cert-card" id="giftCertCard">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:18px;">
-            <div>
-              <div style="font-size:10.5px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--harbor-bright);">GLOSS HARBOR DETAIL CO.</div>
-              <div style="font-size:12px; color:var(--muted);">Milford, MI &bull; Mobile Driveway Detailing</div>
-            </div>
-            <div id="gcCertAmount" style="font-family:'Plus Jakarta Sans',sans-serif; font-size:32px; font-weight:800; color:var(--white);">$249</div>
-          </div>
-          <div style="font-size:12px; color:var(--ice); text-transform:uppercase; letter-spacing:0.1em; font-weight:700;">Digital Gift Certificate</div>
-          <div id="gcCertToFrom" style="font-size:15px; font-weight:700; color:var(--white); margin-top:4px;">For Recipient &bull; From Buyer</div>
-          <div id="gcCertMsg" style="font-size:13px; color:var(--text-soft); font-style:italic; margin-top:8px;"></div>
-          <div style="margin-top:18px; padding-top:14px; border-top:1px solid rgba(184,221,235,0.2); display:flex; justify-content:space-between; align-items:center; gap:10px;">
-            <span style="font-size:11.5px; color:var(--muted);">Redemption Code (Enter at Step 4):</span>
-            <strong id="gcCertCode" style="font-size:16px; letter-spacing:0.08em; color:var(--green);">GH-GIFT-XXXX</strong>
-          </div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center;">
-          <button type="button" id="copyGiftCodeBtn" class="btn btn-primary btn-sm">Copy Gift Code</button>
-          <button type="button" id="applyGiftNowBtn" class="btn btn-secondary btn-sm">Redeem On Booking Now &rarr;</button>
-          <button type="button" id="createAnotherGiftBtn" class="btn btn-secondary btn-sm">Issue Another</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Priority Waitlist Modal -->
-  <div class="modal-backdrop" id="waitlistModal">
-    <div class="dialog-box" onclick="event.stopPropagation()" style="max-width:460px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; color:var(--white); font-size:19px;">Priority Weekend Waitlist</h3>
-        <button type="button" id="closeWaitlistBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        If a Milford Saturday or Sunday slot opens up from a cancellation, we&rsquo;ll text you first before it goes public.
-      </p>
-      <div id="waitlistNotice" class="notice hidden" style="margin-bottom:12px;"></div>
-      <form id="waitlistForm">
-        <div class="form-group">
-          <label for="wlName">Full Name *</label>
-          <input type="text" id="wlName" placeholder="Alex Taylor" required />
-        </div>
-        <div class="form-group">
-          <label for="wlPhone">Mobile Phone (for priority text) *</label>
-          <input type="tel" id="wlPhone" placeholder="(248) 555-0144" required />
-        </div>
-        <div class="form-group">
-          <label for="wlWeekend">Preferred Weekend</label>
-          <input type="text" id="wlWeekend" placeholder="e.g., This Saturday morning or next weekend" />
-        </div>
-        <div class="form-group">
-          <label for="wlVehicle">Vehicle</label>
-          <input type="text" id="wlVehicle" placeholder="e.g., 2023 Ford F-150" />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Join Priority Waitlist &rarr;</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Harbor Club & Fleet Inquiry Modal -->
-  <div class="modal-backdrop" id="clubModal">
-    <div class="dialog-box" onclick="event.stopPropagation()" style="max-width:480px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h3 style="margin:0; color:var(--white); font-size:19px;">Harbor Club &amp; Fleet Request</h3>
-        <button type="button" id="closeClubBtn" class="btn btn-secondary btn-sm">Close</button>
-      </div>
-      <p style="margin:0 0 14px; font-size:13px; color:var(--muted);">
-        Tell Hudson a bit about your vehicle(s) and we&rsquo;ll text you back today with your custom VIP or fleet schedule.
-      </p>
-      <div id="clubNotice" class="notice hidden" style="margin-bottom:12px;"></div>
-      <form id="clubForm">
-        <div class="form-group">
-          <label for="clPlan">Plan Interest</label>
-          <select id="clPlan">
-            <option value="monthly_club">Monthly Harbor Club ($99/mo Maintenance)</option>
-            <option value="quarterly_club">Quarterly Seasonal Plan ($199/qtr)</option>
-            <option value="commercial_fleet">Commercial / Work Truck Fleet (3+ Vehicles)</option>
-          </select>
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="clName">Full Name *</label>
-            <input type="text" id="clName" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="clPhone">Mobile Phone *</label>
-            <input type="tel" id="clPhone" placeholder="(248) 555-0199" required />
-          </div>
-          <div class="form-group">
-            <label for="clCount">Number of Vehicles</label>
-            <input type="number" id="clCount" value="1" min="1" max="50" />
-          </div>
-          <div class="form-group">
-            <label for="clCity">City</label>
-            <input type="text" id="clCity" value="Milford" />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="clBiz">Business Name (Optional &mdash; for Fleets)</label>
-          <input type="text" id="clBiz" placeholder="e.g., Milford Custom Builders" />
-        </div>
-        <div class="form-group">
-          <label for="clNotes">Vehicles / Notes (Optional)</label>
-          <input type="text" id="clNotes" placeholder="e.g., 2 F-250 trucks + 1 Tahoe" />
-        </div>
-        <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; text-align:center;">No card charged now &mdash; Hudson texts back directly with your custom schedule.</div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Request Club / Fleet Setup &rarr;</button>
-      </form>
-    </div>
-  </div>
-
-  <script src="/static/booking.js"></script>
 </body>
 </html>

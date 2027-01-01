@@ -1,0 +1,18 @@
+/*
+ * The pictures of the opening as AVIF, half the bytes of WebP at the same closeness to the render. The WebP files of pack.mjs stay behind them for older browsers.
+ *   SHARP=<folder of a package that brought "sharp" along> node avif.mjs <folder with the renders z-*.png> <folder with sedan.bin and the tables l-*.png> <cams.json> [only names that begin so]
+ * Writes static/brand/opening-<version>-<place>[-s|-m].avif, ...-under[-m].avif, opening-water-light-<place>[-m].avif, and prints the two soft pictures that first.css carries (the same picture out of focus, under 1 KB).
+ * "-s": 1680 points, for screens up to 1680 wide without double points. The opening is at most 900 high, so there the picture is never shown larger.
+ * Strengths: chosen by measuring against the render (SSIM of the brightness, its worst 2 %, colour) at the sizes screens show, so that none is farther from it than the WebP was; then looked at in full size.
+ */
+import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url"; import { read } from "../car-build/png.mjs"; import { calm } from "./calm.mjs";
+const sharp = createRequire(path.join(process.env.SHARP, "package.json"))("sharp"), HERE = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(HERE, "../../static/brand"), [DIR, TAB, cams, only = ""] = process.argv.slice(2), C = JSON.parse(fs.readFileSync(cams, "utf8"));
+const VIEWS = JSON.parse(fs.readFileSync(path.join(OUT, "../opening-whole.js"), "utf8").split("GlossOpenWhole.VIEWS = ")[1].replace(/;\s*$/, "")), box = (v, m) => (v === "water" ? (m ? [0, 860, 780, 828] : [0, 500, 2400, 800]) : VIEWS[m ? "phone" : "desk"].plate.live);
+const Q = { "water-harbor": { "": 44, s: 48, m: 48 }, "water-minimal": { "": 44, s: 48, m: 48 }, "whole-harbor": { "": 62, s: 58, m: 58 }, "whole-minimal": { "": 60, s: 58, m: 54 } };
+const save = async (img, width, quality, name) => { const b = await img.resize({ width, kernel: "lanczos3" }).avif({ quality, effort: 9, chromaSubsampling: "4:2:0", tune: "ssim" }).toBuffer(); if (name) { fs.writeFileSync(path.join(OUT, name), b); console.log(name, (b.length / 1024).toFixed(1), "KB"); } return b; };
+for (const [pic, q] of Object.entries(Q)) { if (!pic.startsWith(only)) continue; const [v, p] = pic.split("-"), mode = p === "harbor" ? "photo" : "dusk"; for (const m of ["", "m"]) { const cam = (v === "water" ? "w1" : p === "harbor" ? "s1" : "d1") + m, load = async (c) => { let a = read(path.join(DIR, `z-${cam}${c}-${mode}.png`)); if (v === "water") a = calm(a, C[cam], TAB); return sharp(await sharp(Buffer.from(a.d.buffer, a.d.byteOffset, a.d.byteLength), { raw: { width: a.w, height: a.h, channels: 4 } }).removeAlpha().png({ compressionLevel: 1 }).toBuffer()); }, tail = m ? "-m" : "";
+  const full = await load(""), under = await load("c"), [left, top, width, height] = box(v, m); await save(full.clone(), m ? 780 : v === "water" ? 2160 : 2400, q[m], `opening-${pic}${tail}.avif`); if (!m) await save(full.clone(), 1680, q.s, `opening-${pic}-s.avif`);
+  // under the water lies smooth dry paint: half as fine is enough. Under the dirt lies the car itself
+  await save(under.extract({ left, top, width, height }), v === "water" ? (m ? 390 : 1080) : width, v === "water" ? 50 : 64, `opening-${pic}-under${tail}.avif`);
+  if (v === "water") await save(sharp(path.join(TAB, `l-${cam}-${mode}.png`)).removeAlpha(), 512, 50, `opening-water-light-${p}${tail}.avif`);
+  const soft = await save(sharp(await full.clone().blur(m ? 10 : 16).png().toBuffer()), m ? 98 : 150, 52); console.log(`soft ${pic}${tail}: data:image/avif;base64,${soft.toString("base64")}`); } }

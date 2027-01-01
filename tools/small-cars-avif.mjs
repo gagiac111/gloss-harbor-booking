@@ -1,0 +1,5 @@
+// small-cars-avif.mjs: static/brand/small-<car>-s.avif, the small car pictures at 336 points for the size buttons, half the bytes of the WebP beside them and closer to the large picture. Run again when small-<car>.webp has been changed
+//   SHARP=<folder of a package that brought "sharp" along> node tools/small-cars-avif.mjs      (as tools/opening/avif.mjs)
+import { readFileSync, writeFileSync } from "node:fs"; import path from "node:path"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
+const sharp = createRequire(path.join(process.env.SHARP, "package.json"))("sharp"), B = path.join(path.dirname(fileURLToPath(import.meta.url)), "../static/brand"), W = 336;
+for (const n of ["sedan", "suv", "truck"]) { const b = await sharp(readFileSync(path.join(B, `small-${n}.webp`))).resize({ width: W, kernel: "lanczos3" }).avif({ quality: 48, effort: 9, chromaSubsampling: "4:4:4" }).toBuffer(); writeFileSync(path.join(B, `small-${n}-s.avif`), b); console.log(n, b.length); }

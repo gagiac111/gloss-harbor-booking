@@ -9,6 +9,7 @@ import mimetypes
 import os
 import re
 import secrets
+import threading
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,11 +18,16 @@ from urllib.parse import parse_qs, urlparse
 
 import calendar_export
 import db
+import delivery
 import notifications
 import payments
 
 BASE_DIR = Path(__file__).resolve().parent
+mimetypes.add_type("image/webp", ".webp")  # unknown to Python on Windows
+mimetypes.add_type("image/avif", ".avif")
+mimetypes.add_type("font/woff2", ".woff2")
 STATIC_DIR = BASE_DIR / "static"
+POINTS_DIR = STATIC_DIR / "points"
 ADS_ASSET_DIR = (BASE_DIR.parent / "gloss-harbor-ads").resolve()
 ENV_PATH = BASE_DIR / ".env"
 
@@ -46,6 +52,18 @@ def load_dotenv_file() -> None:
         val = val.strip().strip('"').strip("'")
         if key and key not in os.environ:
             os.environ[key] = val
+
+
+def live_messages() -> Dict[str, bool]:
+    """Whether texts and emails really go out, so the page never promises one that will not. Same conditions as notifications.py."""
+    env = lambda name: os.environ.get(name, "").strip()
+    return {
+        "sms_live": bool(env("TWILIO_ACCOUNT_SID") and env("TWILIO_AUTH_TOKEN") and env("TWILIO_FROM_NUMBER")),
+        "email_live": bool(
+            (env("RESEND_API_KEY") and (env("EMAIL_FROM") or env("SMTP_USER")))
+            or (env("SMTP_HOST") and env("SMTP_USER") and env("SMTP_PASS"))
+        ),
+    }
 
 
 def make_admin_token(secret: str) -> str:
@@ -284,7 +302,41 @@ class GlossHarborHandler(BaseHTTPRequestHandler):
             return False
         return True
 
-    def _serve_file(self, path: Path) -> None:
+    def _accepts_gzip(self) -> bool:
+        for part in self.headers.get("Accept-Encoding", "").lower().split(","):
+            name, _, weight = part.partition(";")
+            if name.strip() == "gzip":
+                return not re.fullmatch(r"\s*q\s*=\s*0(\.0*)?\s*", weight)
+        return False
+
+    def _not_changed(self, tag: str, extra: Dict[str, str]) -> bool:
+        """The browser still has this state of the file and only asks whether it is the newest: then three short lines are enough."""
+        extra["ETag"] = tag
+        if tag not in [t.strip().removeprefix("W/") for t in self.headers.get("If-None-Match", "").split(",")]:
+            return False
+        self.send_response(304)
+        for k, v in extra.items():
+            self.send_header(k, v)
+        self.end_headers()
+        return True
+
+    def _send_page(self) -> None:
+        """The public page, with what its first picture needs written into it (see delivery.py)."""
+        try:
+            plain, zipped, state = delivery.page({**db.get_public_config(), **live_messages()}, db.get_weekend_availability())
+        except Exception as exc:  # then as it lies there: it fetches its first style sheet, its script and the days by itself, only a little slower
+            print(f"[page] sent without its first data: {exc!r}")
+            self._serve_file(STATIC_DIR / "index.html", zipped=True)
+            return
+        extra = {"Cache-Control": "no-cache", "Vary": "Accept-Encoding"}
+        if self._not_changed(f'"{state}"', extra):
+            return
+        if self._accepts_gzip():
+            self._send_bytes(200, zipped, "text/html; charset=utf-8", {**extra, "Content-Encoding": "gzip"})
+        else:
+            self._send_bytes(200, plain, "text/html; charset=utf-8", extra)
+
+    def _serve_file(self, path: Path, ranges: bool = False, zipped: bool = False, version: str = "") -> None:
         if not path.is_file():
             self._send_json(404, {"error": "Not found"})
             return
@@ -293,8 +345,57 @@ class GlossHarborHandler(BaseHTTPRequestHandler):
             ctype = "application/octet-stream"
         if ctype.startswith("text/") or ctype == "application/javascript":
             ctype += "; charset=utf-8"
-        extra = {"Cache-Control": "public, max-age=604800"} if ctype.startswith("image/") else {"Cache-Control": "no-cache"}
+        # the 18 clips and the data of the moving scenes carry a version in their address, so a browser may keep them for a week too
+        keep = ctype.startswith("image/") or path.parent == POINTS_DIR or path.suffix.lower() in (".gz", ".bin")
+        extra = {"Cache-Control": "public, max-age=604800"} if keep else {"Cache-Control": "no-cache"}
+        zipped = zipped and path.suffix.lower() in delivery.TEXT
+        if zipped:
+            extra["Vary"] = "Accept-Encoding"
+            state = delivery.stamp(path)
+            if version == state:  # the address names exactly this content, so it can never become wrong
+                extra["Cache-Control"] = "public, max-age=31536000, immutable"
+        else:
+            st = path.stat()
+            state = f"{st.st_mtime_ns:x}-{st.st_size:x}"
+            if version and path.suffix.lower() == ".woff2" and version == delivery.stamp(path):
+                extra["Cache-Control"] = "public, max-age=31536000, immutable"
+        rng = self.headers.get("Range") if ranges and not zipped else None
+        if rng is not None and self._send_range(path, rng, ctype, extra):
+            return
+        if self._not_changed(f'"{state}"', extra):
+            return
+        if zipped:
+            packed = delivery.packed(path) if self._accepts_gzip() else None
+            if packed is not None:
+                self._send_bytes(200, packed, ctype, {**extra, "Content-Encoding": "gzip"})
+            else:
+                self._send_bytes(200, delivery.file_bytes(path), ctype, extra)
+            return
         self._send_bytes(200, path.read_bytes(), ctype, extra)
+
+    def _send_range(self, path: Path, header: str, ctype: str, extra: Dict[str, str]) -> bool:
+        """Answer a single "bytes=a-b" request, which iPhones need before they will play a video.
+        Returns False for anything else (several ranges, other units, bad syntax), so the caller sends the whole file."""
+        m = re.fullmatch(r"bytes=([0-9]{0,18})-([0-9]{0,18})", header.strip())
+        if not m or not (m.group(1) or m.group(2)):
+            return False
+        size = path.stat().st_size
+        if m.group(1):
+            start, end = int(m.group(1)), int(m.group(2)) if m.group(2) else size - 1
+            if m.group(2) and end < start:
+                return False
+        else:  # the last n bytes
+            last = int(m.group(2))
+            start, end = (max(size - last, 0), size - 1) if last else (size, size)
+        if start >= size:
+            self._send_bytes(416, b"", ctype, {"Cache-Control": "no-store", "Content-Range": f"bytes */{size}"})
+            return True
+        end = min(end, size - 1)
+        with path.open("rb") as fh:
+            fh.seek(start)
+            data = fh.read(end - start + 1)
+        self._send_bytes(206, data, ctype, {**extra, "Accept-Ranges": "bytes", "Content-Range": f"bytes {start}-{end}/{size}"})
+        return True
 
     def do_GET(self) -> None:
         parsed = urlparse(self.path)
@@ -306,7 +407,7 @@ class GlossHarborHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/config":
-            self._send_json(200, db.get_public_config())
+            self._send_json(200, {**db.get_public_config(), **live_messages()})
             return
 
         if path == "/api/availability":
@@ -439,7 +540,7 @@ class GlossHarborHandler(BaseHTTPRequestHandler):
             return
 
         if path in ("/", "/index.html"):
-            self._serve_file(STATIC_DIR / "index.html")
+            self._send_page()
             return
         if path in ("/admin", "/admin/", "/admin.html"):
             self._serve_file(STATIC_DIR / "admin.html")
@@ -473,7 +574,7 @@ class GlossHarborHandler(BaseHTTPRequestHandler):
             if not target.is_relative_to(STATIC_DIR.resolve()):
                 self._send_json(400, {"error": "Invalid static path"})
                 return
-            self._serve_file(target)
+            self._serve_file(target, ranges=True, zipped=True, version=(qs.get("v") or [""])[0])
             return
 
         self._send_json(404, {"error": "Not found"})
@@ -869,6 +970,7 @@ def run_server() -> None:
 
     host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8080"))
+    threading.Thread(target=delivery.warm_up, daemon=True).start()
     server = ThreadingHTTPServer((host, port), GlossHarborHandler)
     print("========================================================")
     print("  Gloss Harbor Detail Co. — Automated Weekend Booking")
